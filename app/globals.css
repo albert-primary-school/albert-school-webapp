@@ -10,6 +10,7 @@
   --color-accent: #cf007a;
   --color-surface: #ffffff;
   --color-surface-muted: #eef1f8;
+  --color-header-bg: #f5f7ff;
   --color-ink: #1a1f2e;
   --color-muted: #5c6578;
   --color-border: #c9d0e8;
@@ -35,6 +36,16 @@
     #ffd28a,
     #7eb8ff
   );
+  --hero-gradient-light: linear-gradient(
+    120deg,
+    #eef5ff,
+    #f6eeff,
+    #fff0f7,
+    #fff7e6,
+    #ecfdf5,
+    #eef5ff
+  );
+  --life-bg: linear-gradient(135deg, #fff4e6 0%, #f3e8ff 48%, #e6f4ff 100%);
   --wave-color: #4a6bc8;
   --motto-ribbon: rgba(255, 255, 255, 0.82);
   --frame-border: #36499e;
@@ -127,12 +138,115 @@ html[data-density="compact"] {
   animation: albert-gradient-run 10s ease infinite;
 }
 
-html[data-motion="lively"] .albert-gradient-run {
+.albert-gradient-light-run {
+  background-image: var(--hero-gradient-light);
+  background-size: 260% 260%;
+  animation: albert-gradient-run 11s ease infinite;
+}
+
+html[data-motion="lively"] .albert-gradient-run,
+html[data-motion="lively"] .albert-gradient-light-run {
   animation-duration: 7s;
 }
 
-html[data-motion="calm"] .albert-gradient-run {
+html[data-motion="calm"] .albert-gradient-run,
+html[data-motion="calm"] .albert-gradient-light-run {
   animation-duration: 16s;
+}
+
+@keyframes albert-glow-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes albert-glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(207, 0, 122, 0.42),
+      0 0 34px rgba(54, 73, 158, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(243, 108, 33, 0.55),
+      0 0 46px rgba(58, 159, 0, 0.36);
+  }
+}
+
+/* Animated glowing multi-colour ring for cut-out avatars */
+.albert-glow-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 6px;
+  isolation: isolate;
+  animation: albert-glow-pulse 3.6s ease-in-out infinite;
+  transition: transform 0.22s ease;
+}
+
+.albert-glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-nav-1),
+    var(--color-nav-2),
+    var(--color-nav-3),
+    var(--color-nav-4),
+    var(--color-nav-5),
+    var(--color-nav-6),
+    var(--color-nav-1)
+  );
+  animation: albert-glow-spin 5s linear infinite;
+  z-index: -1;
+}
+
+.albert-glow-ring::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-nav-1),
+    var(--color-nav-3),
+    var(--color-nav-4),
+    var(--color-nav-6),
+    var(--color-nav-1)
+  );
+  filter: blur(14px);
+  opacity: 0.6;
+  animation: albert-glow-spin 5s linear infinite;
+  z-index: -2;
+}
+
+.albert-glow-ring:hover {
+  transform: scale(1.06) translateY(-4px);
+}
+
+/* Coety-style fixed background parallax (sticky/scroll fallback on touch) */
+.albert-parallax-bg {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .albert-parallax-bg {
+    background-attachment: fixed;
+  }
+}
+
+/* Vibrant Life at Albert backdrop */
+.albert-life-backdrop {
+  background-image: var(--life-bg);
+  position: relative;
 }
 
 .albert-wave-drift {
@@ -153,6 +267,10 @@ html[data-motion="calm"] .albert-gradient-run {
 
 @media (prefers-reduced-motion: reduce) {
   .albert-gradient-run,
+  .albert-gradient-light-run,
+  .albert-glow-ring,
+  .albert-glow-ring::before,
+  .albert-glow-ring::after,
   .albert-wave-drift,
   .albert-motto-float,
   .albert-pop-in,
@@ -160,7 +278,8 @@ html[data-motion="calm"] .albert-gradient-run {
     animation: none !important;
   }
 
-  .albert-gradient-run {
+  .albert-gradient-run,
+  .albert-gradient-light-run {
     background-position: 40% 50%;
   }
 }

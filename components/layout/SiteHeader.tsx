@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { css } from "@/styled-system/css";
 import { navItems, school, strapline } from "@/lib/content/home";
@@ -60,12 +61,14 @@ export function SiteHeader() {
 
       <div
         className={css({
-          bg: "surface",
           borderBottomWidth: "1px",
           borderBottomStyle: "solid",
           borderBottomColor: "border",
           py: { base: "4", md: "5" },
         })}
+        style={{
+          backgroundColor: "var(--color-header-bg, var(--color-surface))",
+        }}
       >
         <Container>
           <div
@@ -77,34 +80,69 @@ export function SiteHeader() {
               mb: { base: "4", lg: "5" },
             })}
           >
-            <div>
-              <p
+            <div
+              className={css({
+                display: "flex",
+                alignItems: "center",
+                gap: "3",
+              })}
+            >
+              <div
                 className={css({
-                  fontFamily: "display",
-                  fontWeight: "700",
-                  letterSpacing: "0.02em",
-                  fontSize: brandLarge
-                    ? { base: "1.6rem", md: "2.4rem", xl: "2.8rem" }
-                    : { base: "1.25rem", md: "1.6rem", xl: "1.85rem" },
-                  color: "brand",
-                  m: 0,
-                  lineHeight: "1.1",
+                  width: "56px",
+                  height: "56px",
+                  aspectRatio: "1 / 1",
+                  borderRadius: "full",
+                  bg: "white",
+                  p: "1.5",
+                  boxShadow: "0 4px 12px rgba(26, 31, 46, 0.12)",
+                  flexShrink: 0,
+                  display: "grid",
+                  placeItems: "center",
+                  overflow: "hidden",
                 })}
               >
-                {school.name}
-              </p>
-              {variant.navPattern !== "minimal" ? (
+                <Image
+                  src="/albert-logo.png"
+                  alt="Albert Primary School crest"
+                  width={48}
+                  height={48}
+                  className={css({
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                  })}
+                />
+              </div>
+              <div>
                 <p
                   className={css({
-                    color: "muted",
-                    mt: "1",
-                    mb: 0,
-                    fontSize: "0.9rem",
+                    fontFamily: "display",
+                    fontWeight: "700",
+                    letterSpacing: "0.02em",
+                    fontSize: brandLarge
+                      ? { base: "1.45rem", md: "2.3rem", xl: "2.7rem" }
+                      : { base: "1.2rem", md: "1.6rem", xl: "1.85rem" },
+                    color: "brand",
+                    m: 0,
+                    lineHeight: "1.1",
                   })}
                 >
-                  {strapline.cue}
+                  {school.name}
                 </p>
-              ) : null}
+                {variant.navPattern !== "minimal" ? (
+                  <p
+                    className={css({
+                      color: "muted",
+                      mt: "1",
+                      mb: 0,
+                      fontSize: "0.9rem",
+                    })}
+                  >
+                    {strapline.cue}
+                  </p>
+                ) : null}
+              </div>
             </div>
 
             <button
@@ -113,8 +151,10 @@ export function SiteHeader() {
                 display: { base: "inline-flex", lg: "none" },
                 alignItems: "center",
                 justifyContent: "center",
+                gap: "2",
                 minH: "44px",
-                minW: "44px",
+                px: "5",
+                py: "2.5",
                 borderRadius: "md",
                 borderWidth: "2px",
                 borderStyle: "solid",
@@ -122,13 +162,27 @@ export function SiteHeader() {
                 bg: "surface",
                 color: "brand",
                 fontWeight: "700",
+                fontSize: "0.95rem",
                 cursor: "pointer",
+                boxShadow: "0 4px 10px rgba(26, 31, 46, 0.1)",
+                transition:
+                  "transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease",
+                _hover: {
+                  bg: "brand",
+                  color: "brand.fg",
+                  transform: "translateY(-2px) scale(1.04)",
+                  boxShadow: "0 10px 22px rgba(26, 31, 46, 0.2)",
+                },
+                _active: {
+                  transform: "translateY(0) scale(0.98)",
+                },
               })}
               aria-expanded={open}
               aria-controls="site-nav"
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? "Close" : "Menu"}
+              <span aria-hidden>{open ? "✕" : "☰"}</span>
+              <span>{open ? "Close" : "Menu"}</span>
             </button>
           </div>
 

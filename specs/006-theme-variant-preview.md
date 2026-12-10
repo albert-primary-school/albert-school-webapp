@@ -19,16 +19,16 @@ Allow the head teacher to compare **~10 visual variants** of the homepage on the
 
 ## Variant list
 
-1. **Coety Classic** — indigo + rainbow pills; motto ribbon; soft wave
-2. **Albert Play** — bright school green + lime/orange bounce
-3. **Sunshine Coast** — sky / yellow / coral; running gradient
-4. **Berry Burst** — magenta / red / lime; carousel-forward
-5. **Ocean Bubbles** — teal / aqua / coral
-6. **Pastel Playground** — soft pastels, oversized radii, calm motion
-7. **Rainbow Parade** — max multi-hue frames + running gradient
-8. **Bold Blocks** — saturated colour blocks (Coety card energy)
-9. **Frame Gallery** — thick multi-colour frames + carousel
-10. **Bilingual Bounce** — EN/CY equal columns; playful pills
+1. **Coety Classic (`coetyShowcase`)** — Albert crest, light flowing gradient, glowing cut-out avatars, motto ribbon, Coety floating 3-card showcase & arching wave
+2. **Albert Play (`coverReveal`)** — Sticky full-screen landing cover with rising content sheet
+3. **Sunshine Coast (`curtainPull`)** — Scroll-driven twin curtain reveal over sunny coastal tones
+4. **Berry Burst (`fixedParallax`)** — Coety fixed-backdrop parallax, 3 floating coloured-header cards, arching wave & colourful horizontal highlight bars
+5. **Ocean Bubbles (`splitSticky`)** — Sticky split-screen story with floating ocean cards
+6. **Pastel Playground (`bentoMosaic`)** — Asymmetric 12-column bento magazine mosaic grid
+7. **Rainbow Parade (`stickyDeck`)** — Layered stacking card deck dealing sections on scroll
+8. **Bold Blocks (`asymmetricSplit`)** — Alternating 60/40 editorial colour-block bands
+9. **Frame Gallery (`overlappingDock`)** — Overlapping 3-card hero dock + polaroid-tilted gallery frames
+10. **Bilingual Bounce (`bilingualTracks`)** — EN/CY dual-track staggered layout
 
 ## Out of scope
 

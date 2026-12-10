@@ -44,7 +44,9 @@ export function FramedMedia({
           position: "relative",
           width: `${dim}px`,
           height: `${dim}px`,
-          borderRadius: "lg",
+          aspectRatio: "1 / 1",
+          flexShrink: 0,
+          borderRadius: "full",
           overflow: "hidden",
           borderWidth: thick ? "6px" : "4px",
           borderStyle: "solid",
@@ -75,6 +77,7 @@ export function FramedMedia({
         sizes={`${dim}px`}
         className={css({
           objectFit: "cover",
+          objectPosition: "top center",
         })}
       />
     </div>

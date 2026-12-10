@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="campusSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="48%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="coastalSea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="meadowBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="meadowFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="courtyardPath" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bright Welsh coastal sky -->
+  <rect width="1600" height="900" fill="url(#campusSky)"/>
+
+  <!-- Warm sun & glow -->
+  <circle cx="240" cy="155" r="120" fill="#FEF08A" opacity="0.28"/>
+  <circle cx="240" cy="155" r="72" fill="#FDE047"/>
+
+  <!-- Soft clouds -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <ellipse cx="540" cy="130" rx="95" ry="34"/>
+    <ellipse cx="605" cy="116" rx="68" ry="30"/>
+    <ellipse cx="485" cy="136" rx="58" ry="24"/>
+    <ellipse cx="1180" cy="155" rx="108" ry="36"/>
+    <ellipse cx="1250" cy="140" rx="72" ry="30"/>
+    <ellipse cx="1115" cy="160" rx="60" ry="24"/>
+  </g>
+
+  <!-- Distant Penarth coast & sea band -->
+  <rect x="0" y="455" width="1600" height="90" fill="url(#coastalSea)" opacity="0.72"/>
+  <path d="M0,490 Q240,468 520,486 T1120,478 T1600,492 L1600,545 L0,545 Z" fill="#7DD3FC" opacity="0.35"/>
+
+  <!-- Rolling green hills -->
+  <path d="M0,535 Q360,445 780,520 T1600,495 L1600,900 L0,900 Z" fill="url(#meadowBack)"/>
+
+  <!-- Warm illustrated primary school courtyard building -->
+  <g>
+    <!-- Main wing -->
+    <rect x="440" y="345" width="720" height="235" rx="16" fill="#FFFDF7" stroke="#E2D5BE" stroke-width="4"/>
+    <!-- Terracotta pitched roof -->
+    <polygon points="410,355 800,225 1190,355" fill="#E05A47"/>
+    <polygon points="435,355 800,242 1165,355" fill="#EF6C57"/>
+    <!-- Central gable & clock -->
+    <polygon points="695,355 800,255 905,355" fill="#36499E"/>
+    <circle cx="800" cy="316" r="24" fill="#FFFFFF" stroke="#F36C21" stroke-width="4"/>
+    <line x1="800" y1="316" x2="800" y2="302" stroke="#36499E" stroke-width="3" stroke-linecap="round"/>
+    <line x1="800" y1="316" x2="812" y2="316" stroke="#36499E" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Arched entrance -->
+    <rect x="764" y="472" width="72" height="108" rx="36" fill="#148A3C"/>
+    <rect x="774" y="484" width="52" height="96" rx="26" fill="#22C55E" opacity="0.35"/>
+
+    <!-- Bright classroom windows -->
+    <g fill="#BAE6FD" stroke="#36499E" stroke-width="5">
+      <rect x="485" y="400" width="78" height="82" rx="10"/>
+      <rect x="590" y="400" width="78" height="82" rx="10"/>
+      <rect x="932" y="400" width="78" height="82" rx="10"/>
+      <rect x="1037" y="400" width="78" height="82" rx="10"/>
+    </g>
+    <!-- Window crossbars -->
+    <g stroke="#FFFFFF" stroke-width="3" opacity="0.85">
+      <line x1="524" y1="404" x2="524" y2="478"/>
+      <line x1="489" y1="441" x2="559" y2="441"/>
+      <line x1="629" y1="404" x2="629" y2="478"/>
+      <line x1="594" y1="441" x2="664" y2="441"/>
+      <line x1="971" y1="404" x2="971" y2="478"/>
+      <line x1="936" y1="441" x2="1006" y2="441"/>
+      <line x1="1076" y1="404" x2="1076" y2="478"/>
+      <line x1="1041" y1="441" x2="1111" y2="441"/>
+    </g>
+  </g>
+
+  <!-- Foreground garden lawn & curved path -->
+  <path d="M0,610 Q460,540 940,615 T1600,585 L1600,900 L0,900 Z" fill="url(#meadowFront)"/>
+  <path d="M750,580 Q760,720 620,900 L980,900 Q840,720 850,580 Z" fill="url(#courtyardPath)" opacity="0.85"/>
+
+  <!-- Trees framing left & right -->
+  <g>
+    <rect x="148" y="495" width="28" height="125" rx="10" fill="#854D0E"/>
+    <circle cx="162" cy="455" r="76" fill="#15803D"/>
+    <circle cx="118" cy="482" r="52" fill="#22C55E"/>
+    <circle cx="206" cy="480" r="52" fill="#22C55E"/>
+
+    <rect x="1410" y="480" width="30" height="135" rx="10" fill="#854D0E"/>
+    <circle cx="1425" cy="438" r="82" fill="#15803D"/>
+    <circle cx="1376" cy="468" r="56" fill="#22C55E"/>
+    <circle cx="1474" cy="466" r="56" fill="#22C55E"/>
+  </g>
+
+  <!-- Festive school bunting across the top -->
+  <path d="M0,78 Q400,152 800,82 T1600,78" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+  <g>
+    <polygon points="110,96 146,102 124,136" fill="#CF007A"/>
+    <polygon points="220,112 256,116 236,150" fill="#F36C21"/>
+    <polygon points="340,120 376,120 358,154" fill="#FFB703"/>
+    <polygon points="460,116 496,112 480,148" fill="#3A9F00"/>
+    <polygon points="580,104 616,98 602,134" fill="#36499E"/>
+    <polygon points="700,90 736,85 720,122" fill="#EA0035"/>
+    <polygon points="860,86 896,92 874,126" fill="#CF007A"/>
+    <polygon points="980,100 1016,106 994,140" fill="#F36C21"/>
+    <polygon points="1100,112 1136,116 1116,150" fill="#FFB703"/>
+    <polygon points="1220,116 1256,114 1238,150" fill="#3A9F00"/>
+    <polygon points="1340,108 1376,102 1360,138" fill="#36499E"/>
+    <polygon points="1460,94 1496,88 1480,124" fill="#EA0035"/>
+  </g>
+
+  <!-- Wildflower dots in foreground meadow -->
+  <g opacity="0.9">
+    <circle cx="280" cy="705" r="8" fill="#FDE047"/>
+    <circle cx="320" cy="735" r="7" fill="#F472B6"/>
+    <circle cx="365" cy="698" r="8" fill="#FFFFFF"/>
+    <circle cx="1180" cy="715" r="8" fill="#FDE047"/>
+    <circle cx="1235" cy="742" r="7" fill="#FB923C"/>
+    <circle cx="1290" cy="702" r="8" fill="#FFFFFF"/>
+  </g>
+</svg>

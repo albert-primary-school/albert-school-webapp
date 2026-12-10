@@ -6,6 +6,7 @@ export function applyVariantToElement(
 ) {
   const variant = getVariant(variantId);
   element.dataset.theme = variant.id;
+  element.dataset.layoutMode = variant.layoutMode;
   element.dataset.navPattern = variant.navPattern;
   element.dataset.heroStyle = variant.heroStyle;
   element.dataset.density = variant.density;
