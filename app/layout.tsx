@@ -1,26 +1,51 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fredoka, Nunito, Caveat } from "next/font/google";
+import { ThemeShell } from "@/components/layout/ThemeShell";
 import "./globals.css";
+import "@/styled-system/styles.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayPlayful = Fredoka({
+  variable: "--font-display-playful",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const displayRounded = Nunito({
+  variable: "--font-display-rounded",
   subsets: ["latin"],
+  display: "swap",
+  weight: ["600", "700", "800"],
+});
+
+const displayHand = Caveat({
+  variable: "--font-display-hand",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["600", "700"],
+});
+
+const body = Nunito({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Albert School",
-  description: "Albert School webapp",
+  title: "Albert Primary School",
+  description:
+    "Belonging Together, Growing Together, Succeeding Together — Albert Primary School, Penarth.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${displayPlayful.variable} ${displayRounded.variable} ${displayHand.variable} ${body.variable}`}
+    >
+      <body>
+        <ThemeShell>{children}</ThemeShell>
+      </body>
     </html>
   );
 }
