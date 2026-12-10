@@ -1,0 +1,28 @@
+---
+description: Env validation, secrets, headers, PII, and agent safety rules
+alwaysApply: true
+---
+
+# Security
+
+## Environment and secrets
+
+- Read env only via `lib/env.ts` (validated). Never sprinkle `process.env` in feature code.
+- Keep `.env*` out of git. Use `.env.example` for names/docs; set real values in Vercel for production.
+- Never invent, commit, or hard-code credentials, API keys, or tokens.
+- Never log secrets or PII.
+
+## Headers and third parties
+
+- Security headers live in `next.config.ts`. Do not weaken CSP without a numbered spec and explicit approval.
+- Do not add analytics, tracking, or third-party scripts without product approval and a CSP update in a spec.
+
+## Data and safeguarding
+
+- Treat student/parent data as sensitive. Prefer Server Components and `lib/server/` for privileged work.
+- Do not put private fields in client components or public API responses.
+- No student photos or PII in the product without an explicit CMS/consent workflow (product + legal).
+
+## When forms or auth appear
+
+- Rate limiting, bot protection, and auth belong in new specs—do not half-implement them ad hoc.

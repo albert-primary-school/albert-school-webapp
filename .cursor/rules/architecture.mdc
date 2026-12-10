@@ -1,0 +1,49 @@
+---
+description: App Router architecture, folder layout, Server vs Client Components
+alwaysApply: true
+---
+
+# Architecture
+
+## Source of truth
+
+- Follow numbered specs in `specs/` before adding features. Add or update a spec with the work.
+- Read installed Next.js docs under `node_modules/next/dist/docs/` when APIs may differ from training data. Do not fight the Next agent blocks in `AGENTS.md`.
+- Human mirror: `docs/ARCHITECTURE.md`.
+- Design system: `docs/design-system.md` (Spec 005).
+
+## Folder conventions
+
+| Path | Role |
+|------|------|
+| `app/` | Routes, layouts, page composition, route handlers (thin consumers) |
+| `components/ui/` | Design-system primitives (Panda + React Aria) |
+| `components/layout/` | Site chrome, containers, theme shell |
+| `components/home/` | Homepage sections |
+| `lib/` | Shared pure logic, validated env, utilities |
+| `lib/content/` | Static copy |
+| `lib/theme/` | Theme variants / CSS vars |
+| `lib/server/` | Server-only modules (secrets, privileged data access) |
+| `e2e/` | Playwright journeys (when introduced) |
+| `specs/` | Product and engineering requirements |
+
+Prefer the App Router at the repo root. Do not invent a parallel `src/` or second app framework without a spec.
+
+## Styling
+
+- New UI: **Panda CSS** + **React Aria Components** (Spec 005). Run `pnpm panda` when tokens/recipes change.
+- Do not add new CSS Module styles for product UI.
+- Theme variants via CSS variables (Spec 006); do not fork pages per look.
+
+## Server vs Client
+
+- Default to **Server Components**.
+- Add `"use client"` only when the component needs browser APIs, event handlers, or client state.
+- Keep privileged data and secrets on the server; never pass them into client bundles.
+- Prefer Server Actions or route handlers for mutations; keep fetch/data access out of leaf UI when a `lib` function is clearer.
+
+## Boundaries
+
+- One job per module/route section: route → data → UI.
+- Scale by clear boundaries, not early microservices or heavy layering.
+- UX lives under `components/` + `lib/theme`; `app/` only composes.

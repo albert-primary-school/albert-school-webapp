@@ -1,0 +1,34 @@
+---
+description: Simplicity, pragmatic DRY/SOLID, performance, and maintainability
+alwaysApply: true
+---
+
+# Code quality
+
+## Simplicity first
+
+- Prefer clear names and small modules over clever abstractions.
+- Small, focused PRs. Delete dead code.
+- YAGNI: do not add enterprise layering for a school marketing site.
+- Match existing repo patterns before inventing new ones.
+
+## DRY and SOLID (pragmatic)
+
+- **DRY**: extract after 2–3 real duplications, not on the first copy.
+- **SRP**: one reason to change per file/module; no god components or hooks.
+- **Dependencies**: UI depends on stable interfaces (props, typed functions), not concrete fetch internals.
+- Prefer composition over inheritance.
+- Do not apply SOLID as ceremony; use it to keep change local and readable.
+
+## Performance and scalability
+
+- Measure before optimizing.
+- Avoid large client bundles; keep interactivity at the edges.
+- Use Next caching, streaming, and `next/image` intentionally when media/CMS appear.
+- Allowlist remote image hosts in `next.config` when needed.
+- Scale with clear route/data/UI boundaries, not premature distributed systems.
+
+## Errors and logging
+
+- Show user-safe messages in the UI.
+- Log on the server without tokens, secrets, or PII (student/parent data).

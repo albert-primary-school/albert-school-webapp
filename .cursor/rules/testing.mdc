@@ -1,0 +1,31 @@
+---
+description: Behaviour-driven tests; avoid implementation-detail assertions
+globs: "**/*.{test,spec}.{ts,tsx,js,jsx},e2e/**"
+alwaysApply: false
+---
+
+# Testing
+
+Also apply when editing `docs/TESTING.md` or adding test runners.
+
+## Behaviour over implementation
+
+- Test **observable behaviour**: user-visible text, navigation, form outcomes, HTTP/API contracts.
+- Name tests as behaviours: `shows Hello World on home`, not `calls renderPage`.
+- Do **not** assert internal state, private helpers, CSS class names, or mock call counts unless that call *is* the public contract.
+
+## Stack (when introduced)
+
+- **Vitest** (+ Testing Library) for pure logic and component behaviour.
+- **Playwright** for critical user journeys.
+- Do not add Jest or a second E2E runner without a spec.
+- Spec 002 deferred runners until the first real feature; do not install them “just in case.”
+
+## Accessibility
+
+- Prefer semantic HTML and keyboard-reachable UI.
+- When Playwright exists, add axe (or equivalent) checks on key pages.
+
+## CI
+
+- When runners exist, add `test` / `test:e2e` scripts and a CI job. Until then, document conventions only.
