@@ -11,7 +11,7 @@ Scaffold a Next.js application with TypeScript that shows **Hello World** on the
 
 - [ ] Repo contains a Next.js + TypeScript app at the repository root.
 - [ ] Visiting the Vercel production (or latest main) deployment URL shows a clear **Hello World** message.
-- [ ] App builds successfully with `npm run build`.
+- [ ] App builds successfully with `pnpm run build`.
 - [ ] This spec file is committed to the repository under `specs/`.
 
 ## Out of scope
