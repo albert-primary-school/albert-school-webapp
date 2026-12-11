@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Illustrated sunny school playground with cheerful children playing outdoors">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87CEFA"/>
+      <stop offset="55%" stop-color="#D8F3FF"/>
+      <stop offset="100%" stop-color="#E8F9E9"/>
+    </linearGradient>
+    <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4BB543"/>
+      <stop offset="100%" stop-color="#148A3C"/>
+    </linearGradient>
+    <linearGradient id="playFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F2A18" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F2A18" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#skyGrad)"/>
+
+  <!-- Sun & clouds -->
+  <circle cx="1360" cy="180" r="82" fill="#FFB703"/>
+  <circle cx="1360" cy="180" r="110" fill="#FFB703" opacity="0.22"/>
+  <g fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="260" cy="185" rx="90" ry="36"/>
+    <ellipse cx="320" cy="170" rx="68" ry="32"/>
+    <ellipse cx="920" cy="160" rx="105" ry="38"/>
+    <ellipse cx="995" cy="148" rx="70" ry="30"/>
+  </g>
+
+  <!-- Rolling green hills -->
+  <path d="M0 540 Q380 430 820 520 T1600 490 L1600 900 L0 900 Z" fill="#7ED957"/>
+  <path d="M0 610 Q480 540 960 600 T1600 570 L1600 900 L0 900 Z" fill="url(#hillGrad)"/>
+
+  <!-- Trees -->
+  <g transform="translate(110,360)">
+    <rect x="46" y="130" width="28" height="120" rx="8" fill="#8B5A2B"/>
+    <circle cx="60" cy="100" r="70" fill="#2D7A4F"/>
+    <circle cx="24" cy="126" r="46" fill="#3A9F00"/>
+    <circle cx="96" cy="126" r="46" fill="#3A9F00"/>
+  </g>
+  <g transform="translate(1350,350)">
+    <rect x="46" y="130" width="28" height="120" rx="8" fill="#8B5A2B"/>
+    <circle cx="60" cy="100" r="72" fill="#148A3C"/>
+    <circle cx="24" cy="126" r="48" fill="#3A9F00"/>
+    <circle cx="96" cy="126" r="48" fill="#2D7A4F"/>
+  </g>
+
+  <!-- Playground slide -->
+  <g transform="translate(320,410)">
+    <rect x="0" y="80" width="18" height="150" rx="6" fill="#F36C21"/>
+    <rect x="90" y="80" width="18" height="150" rx="6" fill="#F36C21"/>
+    <rect x="-8" y="68" width="124" height="22" rx="8" fill="#FFB703"/>
+    <path d="M106 86 Q190 120 250 220" fill="none" stroke="#FFB703" stroke-width="26" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child 1 jumping with joy -->
+  <g transform="translate(650,490)">
+    <circle cx="60" cy="48" r="38" fill="#F5C396"/>
+    <path d="M24 44 Q60 4 96 44" fill="#4A2E1B"/>
+    <circle cx="48" cy="48" r="4.5" fill="#1A1F2E"/>
+    <circle cx="72" cy="48" r="4.5" fill="#1A1F2E"/>
+    <path d="M48 62 Q60 74 72 62" fill="none" stroke="#1A1F2E" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="28" y="86" width="64" height="76" rx="22" fill="#FFB703"/>
+    <path d="M30 100 L-8 66" stroke="#FFB703" stroke-width="18" stroke-linecap="round"/>
+    <path d="M90 100 L128 66" stroke="#FFB703" stroke-width="18" stroke-linecap="round"/>
+    <path d="M44 162 L24 218" stroke="#0F5C2C" stroke-width="18" stroke-linecap="round"/>
+    <path d="M76 162 L96 218" stroke="#0F5C2C" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Child 2 kicking a colourful ball -->
+  <g transform="translate(930,505)">
+    <circle cx="60" cy="48" r="38" fill="#C68642"/>
+    <path d="M22 44 Q60 2 98 44" fill="#1E1815"/>
+    <circle cx="48" cy="48" r="4.5" fill="#1A1F2E"/>
+    <circle cx="72" cy="48" r="4.5" fill="#1A1F2E"/>
+    <path d="M48 62 Q60 74 72 62" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="28" y="86" width="64" height="76" rx="22" fill="#EA0035"/>
+    <path d="M30 104 L-4 128" stroke="#EA0035" stroke-width="18" stroke-linecap="round"/>
+    <path d="M90 104 L126 84" stroke="#EA0035" stroke-width="18" stroke-linecap="round"/>
+    <path d="M46 162 L38 220" stroke="#1E3A5F" stroke-width="18" stroke-linecap="round"/>
+    <path d="M76 162 L118 202" stroke="#1E3A5F" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="158" cy="212" r="26" fill="#FFFFFF" stroke="#148A3C" stroke-width="6"/>
+    <circle cx="158" cy="212" r="9" fill="#FFB703"/>
+  </g>
+
+  <rect x="0" y="540" width="1600" height="360" fill="url(#playFade)"/>
+</svg>

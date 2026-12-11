@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Illustrated cosy school reading corner with cheerful children reading storybooks together">
+  <defs>
+    <linearGradient id="libWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2F6E8"/>
+      <stop offset="65%" stop-color="#F7FCF8"/>
+      <stop offset="100%" stop-color="#E6F4EA"/>
+    </linearGradient>
+    <linearGradient id="libFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F2A18" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F2A18" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#libWall)"/>
+
+  <!-- Bookshelves -->
+  <g transform="translate(140,170)">
+    <rect x="0" y="0" width="300" height="390" rx="14" fill="#C68642"/>
+    <rect x="16" y="20" width="268" height="95" rx="6" fill="#8C5828"/>
+    <rect x="16" y="140" width="268" height="95" rx="6" fill="#8C5828"/>
+    <rect x="16" y="260" width="268" height="105" rx="6" fill="#8C5828"/>
+    <!-- Books row 1 -->
+    <rect x="28" y="34" width="30" height="81" rx="4" fill="#148A3C"/>
+    <rect x="64" y="44" width="26" height="71" rx="4" fill="#FFB703"/>
+    <rect x="96" y="30" width="32" height="85" rx="4" fill="#F36C21"/>
+    <rect x="134" y="42" width="28" height="73" rx="4" fill="#3A9F00"/>
+    <rect x="168" y="36" width="34" height="79" rx="4" fill="#EA0035"/>
+    <rect x="208" y="46" width="26" height="69" rx="4" fill="#2D7A4F"/>
+    <!-- Books row 2 -->
+    <rect x="34" y="156" width="32" height="79" rx="4" fill="#FFB703"/>
+    <rect x="72" y="148" width="28" height="87" rx="4" fill="#148A3C"/>
+    <rect x="106" y="162" width="34" height="73" rx="4" fill="#EA0035"/>
+    <rect x="148" y="152" width="30" height="83" rx="4" fill="#F36C21"/>
+    <rect x="186" y="158" width="30" height="77" rx="4" fill="#3A9F00"/>
+  </g>
+
+  <g transform="translate(1160,170)">
+    <rect x="0" y="0" width="300" height="390" rx="14" fill="#C68642"/>
+    <rect x="16" y="20" width="268" height="95" rx="6" fill="#8C5828"/>
+    <rect x="16" y="140" width="268" height="95" rx="6" fill="#8C5828"/>
+    <rect x="16" y="260" width="268" height="105" rx="6" fill="#8C5828"/>
+    <rect x="28" y="36" width="32" height="79" rx="4" fill="#F36C21"/>
+    <rect x="66" y="42" width="28" height="73" rx="4" fill="#148A3C"/>
+    <rect x="100" y="30" width="30" height="85" rx="4" fill="#FFB703"/>
+    <rect x="136" y="44" width="34" height="71" rx="4" fill="#EA0035"/>
+    <rect x="176" y="34" width="28" height="81" rx="4" fill="#3A9F00"/>
+  </g>
+
+  <!-- Cosy reading rug -->
+  <rect x="0" y="610" width="1600" height="290" fill="#D5ECC2"/>
+  <ellipse cx="800" cy="695" rx="440" ry="92" fill="#FFB703" opacity="0.45"/>
+  <ellipse cx="800" cy="695" rx="350" ry="66" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Child 1 sitting on beanbag reading -->
+  <g transform="translate(550,490)">
+    <ellipse cx="90" cy="175" rx="88" ry="56" fill="#148A3C"/>
+    <circle cx="90" cy="64" r="44" fill="#F5C396"/>
+    <path d="M46 58 Q90 12 134 58" fill="#5A3825"/>
+    <circle cx="76" cy="62" r="5" fill="#1A1F2E"/>
+    <circle cx="104" cy="62" r="5" fill="#1A1F2E"/>
+    <path d="M76 78 Q90 90 104 78" fill="none" stroke="#1A1F2E" stroke-width="4" stroke-linecap="round"/>
+    <rect x="50" y="106" width="80" height="72" rx="22" fill="#FFB703"/>
+    <!-- Open storybook -->
+    <path d="M40 154 L90 138 L140 154 L132 186 L90 172 L48 186 Z" fill="#FFFFFF" stroke="#0F5C2C" stroke-width="4"/>
+  </g>
+
+  <!-- Child 2 sitting on beanbag reading -->
+  <g transform="translate(860,490)">
+    <ellipse cx="90" cy="175" rx="88" ry="56" fill="#F36C21"/>
+    <circle cx="90" cy="64" r="44" fill="#C68642"/>
+    <path d="M46 58 Q90 12 134 58" fill="#1E1815"/>
+    <circle cx="76" cy="62" r="5" fill="#1A1F2E"/>
+    <circle cx="104" cy="62" r="5" fill="#1A1F2E"/>
+    <path d="M76 78 Q90 90 104 78" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <rect x="50" y="106" width="80" height="72" rx="22" fill="#3A9F00"/>
+    <!-- Open storybook -->
+    <path d="M40 154 L90 138 L140 154 L132 186 L90 172 L48 186 Z" fill="#FFFFFF" stroke="#0F5C2C" stroke-width="4"/>
+  </g>
+
+  <rect x="0" y="540" width="1600" height="360" fill="url(#libFade)"/>
+</svg>

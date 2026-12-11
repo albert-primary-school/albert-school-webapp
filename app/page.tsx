@@ -6,7 +6,7 @@ import { css } from "@/styled-system/css";
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader variant="tickerOnly" />
       <main
         className={css({
           flex: "1",

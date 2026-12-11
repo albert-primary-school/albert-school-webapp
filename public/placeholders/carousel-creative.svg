@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Illustrated creative arts and music room with cheerful children painting and playing instruments">
+  <defs>
+    <linearGradient id="artWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="50%" stop-color="#EAF7EE"/>
+      <stop offset="100%" stop-color="#FFEAD8"/>
+    </linearGradient>
+    <linearGradient id="artFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F2A18" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F2A18" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#artWall)"/>
+
+  <!-- Rainbow mural on wall -->
+  <g transform="translate(800,460)" opacity="0.32">
+    <path d="M-420 0 A420 420 0 0 1 420 0" fill="none" stroke="#EA0035" stroke-width="34"/>
+    <path d="M-380 0 A380 380 0 0 1 380 0" fill="none" stroke="#F36C21" stroke-width="34"/>
+    <path d="M-340 0 A340 340 0 0 1 340 0" fill="none" stroke="#FFB703" stroke-width="34"/>
+    <path d="M-300 0 A300 300 0 0 1 300 0" fill="none" stroke="#3A9F00" stroke-width="34"/>
+    <path d="M-260 0 A260 260 0 0 1 260 0" fill="none" stroke="#148A3C" stroke-width="34"/>
+  </g>
+
+  <!-- Floor -->
+  <rect x="0" y="620" width="1600" height="280" fill="#E0F2E5"/>
+  <rect x="0" y="620" width="1600" height="14" fill="#B7D9C2"/>
+
+  <!-- Art easel 1 -->
+  <g transform="translate(260,370)">
+    <line x1="90" y1="40" x2="30" y2="330" stroke="#B57B38" stroke-width="14" stroke-linecap="round"/>
+    <line x1="150" y1="40" x2="210" y2="330" stroke="#B57B38" stroke-width="14" stroke-linecap="round"/>
+    <rect x="30" y="70" width="180" height="150" rx="10" fill="#FFFFFF" stroke="#148A3C" stroke-width="6"/>
+    <circle cx="84" cy="126" r="24" fill="#FFB703"/>
+    <path d="M52 195 Q115 140 186 195 Z" fill="#3A9F00"/>
+  </g>
+
+  <!-- Child 1 painting -->
+  <g transform="translate(520,460)">
+    <circle cx="70" cy="58" r="44" fill="#FFDBAC"/>
+    <path d="M26 52 Q70 6 114 52" fill="#2E1A12"/>
+    <circle cx="56" cy="56" r="5" fill="#1A1F2E"/>
+    <circle cx="84" cy="56" r="5" fill="#1A1F2E"/>
+    <path d="M56 72 Q70 85 84 72" fill="none" stroke="#1A1F2E" stroke-width="4" stroke-linecap="round"/>
+    <rect x="32" y="102" width="76" height="96" rx="24" fill="#148A3C"/>
+    <!-- Paint palette -->
+    <ellipse cx="145" cy="148" rx="34" ry="24" fill="#F3C68F" stroke="#B57B38" stroke-width="4"/>
+    <circle cx="132" cy="142" r="6" fill="#EA0035"/>
+    <circle cx="148" cy="136" r="6" fill="#FFB703"/>
+    <circle cx="160" cy="148" r="6" fill="#148A3C"/>
+    <circle cx="144" cy="158" r="6" fill="#F36C21"/>
+  </g>
+
+  <!-- Child 2 with musical notes -->
+  <g transform="translate(930,460)">
+    <circle cx="70" cy="58" r="44" fill="#8D5524"/>
+    <path d="M26 52 Q70 6 114 52" fill="#1A1412"/>
+    <circle cx="56" cy="56" r="5" fill="#1A1F2E"/>
+    <circle cx="84" cy="56" r="5" fill="#1A1F2E"/>
+    <path d="M56 72 Q70 85 84 72" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <rect x="32" y="102" width="76" height="96" rx="24" fill="#F36C21"/>
+    <!-- Floating musical notes -->
+    <g fill="#148A3C">
+      <circle cx="155" cy="64" r="11"/>
+      <rect x="163" y="18" width="6" height="46"/>
+      <circle cx="195" cy="52" r="11"/>
+      <rect x="203" y="8" width="6" height="44"/>
+      <polygon points="163,18 209,8 209,20 163,30"/>
+    </g>
+  </g>
+
+  <!-- Craft table -->
+  <rect x="1180" y="570" width="260" height="26" rx="10" fill="#D99B52"/>
+  <rect x="1205" y="596" width="18" height="100" rx="6" fill="#B57B38"/>
+  <rect x="1397" y="596" width="18" height="100" rx="6" fill="#B57B38"/>
+  <rect x="1220" y="544" width="32" height="26" rx="6" fill="#EA0035"/>
+  <rect x="1266" y="544" width="32" height="26" rx="6" fill="#FFB703"/>
+  <rect x="1312" y="544" width="32" height="26" rx="6" fill="#148A3C"/>
+
+  <rect x="0" y="540" width="1600" height="360" fill="url(#artFade)"/>
+</svg>

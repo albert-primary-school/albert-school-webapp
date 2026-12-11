@@ -84,9 +84,10 @@ export function CoetyFloatingShowcase({
           "albert-parallax-bg",
           css({
             position: "relative",
-            pt: { base: "12", md: "16" },
+            pt: { base: "6", md: "8" },
             pb: { base: "20", md: "28" },
-            overflow: "hidden",
+            overflowX: "clip",
+            overflowY: "visible",
           }),
         ].join(" ")}
         style={{ backgroundImage: `url('${bgUrl}')` }}
@@ -101,7 +102,13 @@ export function CoetyFloatingShowcase({
           })}
         />
 
-        <Container className={css({ position: "relative", zIndex: 1 })}>
+        <Container
+          className={css({
+            position: "relative",
+            zIndex: 3,
+            mt: { base: "-12", md: "-20" },
+          })}
+        >
           <div
             className={css({
               display: "grid",

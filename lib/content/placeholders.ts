@@ -27,3 +27,38 @@ export const placeholderAvatars = [
 ] as const;
 
 export const valueWords = ["Belonging", "Growing", "Succeeding"] as const;
+
+export type HeroCarouselSlide = {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+/** Illustrated school-kid hero carousel scenes (no real student photos). */
+export const heroCarouselSlides: readonly HeroCarouselSlide[] = [
+  {
+    id: "classroom",
+    src: "/placeholders/carousel-classroom.svg",
+    alt: "Illustrated sunny primary classroom with cheerful children learning together",
+    caption: "Inquisitive, creative, independent learners",
+  },
+  {
+    id: "playground",
+    src: "/placeholders/carousel-playground.svg",
+    alt: "Illustrated sunny school playground with cheerful children playing outdoors",
+    caption: "Active, joyful outdoor play and friendship",
+  },
+  {
+    id: "creative",
+    src: "/placeholders/carousel-creative.svg",
+    alt: "Illustrated creative arts and music room with cheerful children painting and making music",
+    caption: "Expressive arts, music and creativity",
+  },
+  {
+    id: "reading",
+    src: "/placeholders/carousel-reading.svg",
+    alt: "Illustrated cosy school reading corner with cheerful children reading storybooks together",
+    caption: "A love of reading and discovery",
+  },
+];
