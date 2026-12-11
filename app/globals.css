@@ -1,54 +1,54 @@
 @layer reset, base, tokens, recipes, utilities;
 
-/* Default theme vars (Coety Classic) for SSR before client ThemeProvider runs */
+/* Agreed Albert Primary School theme (Spec 008): Albert palette + Coety layout & Caveat/Nunito fonts */
 :root {
-  --font-display: var(--font-display-playful), system-ui, sans-serif;
-  --color-brand: #36499e;
+  --font-display:
+    var(--font-display-hand), var(--font-body), system-ui, sans-serif;
+  --color-brand: #148a3c;
   --color-brand-fg: #ffffff;
-  --color-secondary: #f36c21;
-  --color-secondary-fg: #ffffff;
-  --color-accent: #cf007a;
+  --color-secondary: #ffb703;
+  --color-secondary-fg: #1a1f2e;
+  --color-accent: #f36c21;
   --color-surface: #ffffff;
-  --color-surface-muted: #eef1f8;
-  --color-header-bg: #f5f7ff;
-  --color-ink: #1a1f2e;
-  --color-muted: #5c6578;
-  --color-border: #c9d0e8;
-  --color-focus: #36499e;
-  --color-utility: #2a3a7a;
+  --color-surface-muted: #eaf7ee;
+  --color-header-bg: #e2f6e8;
+  --color-ink: #0f2a18;
+  --color-muted: #3f5a48;
+  --color-border: #b7d9c2;
+  --color-focus: #148a3c;
+  --color-utility: #0f5c2c;
   --color-utility-fg: #ffffff;
-  --color-nav-1: #cf007a;
-  --color-nav-2: #ea0035;
+  --color-nav-1: #148a3c;
+  --color-nav-2: #3a9f00;
   --color-nav-3: #f36c21;
-  --color-nav-4: #3a9f00;
-  --color-nav-5: #573375;
-  --color-nav-6: #36499e;
+  --color-nav-4: #ffb703;
+  --color-nav-5: #2d7a4f;
+  --color-nav-6: #ea0035;
   --radius-sm: 0.65rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
-  --shadow-card: 0 12px 32px rgba(54, 73, 158, 0.14);
+  --shadow-card: 0 12px 28px rgba(20, 138, 60, 0.14);
   --space-section: 3.5rem;
   --hero-gradient: linear-gradient(
     120deg,
-    #7eb8ff,
-    #b8a6ff,
-    #ff9ecf,
-    #ffd28a,
-    #7eb8ff
+    #3a9f00,
+    #7cdb3a,
+    #ffb703,
+    #f36c21,
+    #3a9f00
   );
   --hero-gradient-light: linear-gradient(
     120deg,
-    #eef5ff,
-    #f6eeff,
-    #fff0f7,
-    #fff7e6,
-    #ecfdf5,
-    #eef5ff
+    #e8fbed,
+    #f6ffe0,
+    #fff6db,
+    #ffece0,
+    #e8fbed
   );
-  --life-bg: linear-gradient(135deg, #fff4e6 0%, #f3e8ff 48%, #e6f4ff 100%);
-  --wave-color: #4a6bc8;
-  --motto-ribbon: rgba(255, 255, 255, 0.82);
-  --frame-border: #36499e;
+  --life-bg: linear-gradient(135deg, #e6faec 0%, #fff8d6 52%, #ffe8d6 100%);
+  --wave-color: #148a3c;
+  --motto-ribbon: rgba(255, 255, 255, 0.88);
+  --frame-border: #3a9f00;
 }
 
 html {
@@ -61,15 +61,6 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Density helpers driven by data attributes from ThemeProvider */
-html[data-density="airy"] {
-  --space-section: 4.25rem;
-}
-
-html[data-density="compact"] {
-  --space-section: 2.25rem;
 }
 
 /* ----- Motion (CSS only) ----- */
@@ -142,16 +133,6 @@ html[data-density="compact"] {
   background-image: var(--hero-gradient-light);
   background-size: 260% 260%;
   animation: albert-gradient-run 11s ease infinite;
-}
-
-html[data-motion="lively"] .albert-gradient-run,
-html[data-motion="lively"] .albert-gradient-light-run {
-  animation-duration: 7s;
-}
-
-html[data-motion="calm"] .albert-gradient-run,
-html[data-motion="calm"] .albert-gradient-light-run {
-  animation-duration: 16s;
 }
 
 @keyframes albert-glow-spin {

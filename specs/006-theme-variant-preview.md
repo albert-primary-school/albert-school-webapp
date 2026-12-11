@@ -1,6 +1,6 @@
 # Spec 006 — Theme variant preview (head-teacher review)
 
-**Status:** done  
+**Status:** superseded (see Spec 008)  
 **Owner:** collaborator
 
 ## Goal

@@ -24,8 +24,8 @@ export default function DesignSystemPage() {
           Design system
         </h1>
         <p className={css({ color: "muted", mb: "8", maxW: "40rem" })}>
-          Common primitives used across the site. Use the homepage variant
-          switcher to preview these controls under each palette.
+          Common primitives used across the Albert Primary School site using the
+          agreed green, amber and orange palette.
         </p>
 
         <section className={css({ mb: "10" })}>

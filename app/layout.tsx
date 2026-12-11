@@ -1,21 +1,7 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito, Caveat } from "next/font/google";
-import { ThemeShell } from "@/components/layout/ThemeShell";
+import { Nunito, Caveat } from "next/font/google";
 import "./globals.css";
 import "@/styled-system/styles.css";
-
-const displayPlayful = Fredoka({
-  variable: "--font-display-playful",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const displayRounded = Nunito({
-  variable: "--font-display-rounded",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["600", "700", "800"],
-});
 
 const displayHand = Caveat({
   variable: "--font-display-hand",
@@ -39,13 +25,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${displayPlayful.variable} ${displayRounded.variable} ${displayHand.variable} ${body.variable}`}
-    >
-      <body>
-        <ThemeShell>{children}</ThemeShell>
-      </body>
+    <html lang="en" className={`${displayHand.variable} ${body.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

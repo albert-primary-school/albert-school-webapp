@@ -1,18 +1,12 @@
-"use client";
-
 import { css } from "@/styled-system/css";
 import { updates } from "@/lib/content/home";
 import { placeholderAvatars } from "@/lib/content/placeholders";
 import { Section } from "@/components/layout/Section";
 import { Card, CardBody, CardTitle } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { useThemeVariant } from "@/components/layout/ThemeProvider";
 import { FramedMedia } from "./FramedMedia";
 
 export function Updates() {
-  const { variant } = useThemeVariant();
-  const compact = variant.density === "compact";
-
   return (
     <Section id="updates">
       <h2
@@ -31,7 +25,7 @@ export function Updates() {
       <div
         className={css({
           display: "grid",
-          gap: compact ? "3" : "5",
+          gap: "5",
           gridTemplateColumns: {
             base: "1fr",
             md: "repeat(2, 1fr)",

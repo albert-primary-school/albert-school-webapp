@@ -6,7 +6,6 @@ import Link from "next/link";
 import { css } from "@/styled-system/css";
 import { navItems, school, strapline } from "@/lib/content/home";
 import { Container } from "./Container";
-import { useThemeVariant } from "./ThemeProvider";
 
 const navColorMap: Record<string, string> = {
   nav1: "var(--color-nav-1)",
@@ -18,11 +17,7 @@ const navColorMap: Record<string, string> = {
 };
 
 export function SiteHeader() {
-  const { variant } = useThemeVariant();
   const [open, setOpen] = useState(false);
-  const isColorBlocks = variant.navPattern === "colorBlocks";
-  const isUtilityFirst = variant.navPattern === "utilityFirst";
-  const brandLarge = variant.brandScale === "large";
 
   return (
     <header>
@@ -30,7 +25,7 @@ export function SiteHeader() {
         className={css({
           bg: "utility",
           color: "utility.fg",
-          py: isUtilityFirst ? "3" : "2",
+          py: "2",
           fontSize: { base: "0.85rem", md: "0.9rem" },
         })}
       >
@@ -52,9 +47,6 @@ export function SiteHeader() {
           </a>
           <div className={css({ display: "flex", gap: "4", flexWrap: "wrap" })}>
             <a href={school.phoneHref}>Tel: {school.phone}</a>
-            {isUtilityFirst ? (
-              <a href={school.emailHref}>{school.email}</a>
-            ) : null}
           </div>
         </Container>
       </div>
@@ -120,9 +112,7 @@ export function SiteHeader() {
                     fontFamily: "display",
                     fontWeight: "700",
                     letterSpacing: "0.02em",
-                    fontSize: brandLarge
-                      ? { base: "1.45rem", md: "2.3rem", xl: "2.7rem" }
-                      : { base: "1.2rem", md: "1.6rem", xl: "1.85rem" },
+                    fontSize: { base: "1.45rem", md: "2.3rem", xl: "2.7rem" },
                     color: "brand",
                     m: 0,
                     lineHeight: "1.1",
@@ -130,18 +120,16 @@ export function SiteHeader() {
                 >
                   {school.name}
                 </p>
-                {variant.navPattern !== "minimal" ? (
-                  <p
-                    className={css({
-                      color: "muted",
-                      mt: "1",
-                      mb: 0,
-                      fontSize: "0.9rem",
-                    })}
-                  >
-                    {strapline.cue}
-                  </p>
-                ) : null}
+                <p
+                  className={css({
+                    color: "muted",
+                    mt: "1",
+                    mb: 0,
+                    fontSize: "0.9rem",
+                  })}
+                >
+                  {strapline.cue}
+                </p>
               </div>
             </div>
 
@@ -199,7 +187,7 @@ export function SiteHeader() {
                 display: "flex",
                 flexDirection: { base: "column", lg: "row" },
                 flexWrap: "wrap",
-                gap: isColorBlocks ? "2" : { base: "1", lg: "1" },
+                gap: "2",
                 m: 0,
                 p: 0,
               })}
@@ -215,38 +203,21 @@ export function SiteHeader() {
                       justifyContent: "center",
                       minH: "44px",
                       px: { base: "3", lg: "4" },
-                      borderRadius: isColorBlocks ? "md" : "sm",
+                      borderRadius: "md",
                       fontWeight: "700",
                       fontSize: { base: "0.95rem", lg: "0.9rem" },
                       letterSpacing: "0.02em",
-                      textTransform: isColorBlocks ? "none" : "uppercase",
-                      color: isColorBlocks ? "white" : "brand",
-                      bg: isColorBlocks
-                        ? undefined
-                        : variant.navPattern === "minimal"
-                          ? "transparent"
-                          : "bg.muted",
-                      boxShadow: isColorBlocks
-                        ? "0 4px 0 rgba(0,0,0,0.12)"
-                        : undefined,
+                      color: "white",
+                      boxShadow: "0 4px 0 rgba(0,0,0,0.12)",
                       transition:
                         "transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease",
-                      _hover: isColorBlocks
-                        ? {
-                            transform: "translateY(-3px) scale(1.04)",
-                            filter: "brightness(1.08)",
-                            boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
-                          }
-                        : {
-                            filter: "brightness(1.05)",
-                            transform: "translateY(-1px)",
-                          },
+                      _hover: {
+                        transform: "translateY(-3px) scale(1.04)",
+                        filter: "brightness(1.08)",
+                        boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
+                      },
                     })}
-                    style={
-                      isColorBlocks
-                        ? { backgroundColor: navColorMap[item.colorToken] }
-                        : undefined
-                    }
+                    style={{ backgroundColor: navColorMap[item.colorToken] }}
                   >
                     {item.label}
                   </Link>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { css } from "@/styled-system/css";
 import { quickLinks } from "@/lib/content/home";
 import { Section } from "@/components/layout/Section";
-import { useThemeVariant } from "@/components/layout/ThemeProvider";
 
 const colorMap: Record<string, string> = {
   nav1: "var(--color-nav-1)",
@@ -16,9 +15,6 @@ const colorMap: Record<string, string> = {
 };
 
 export function QuickLinks() {
-  const { variant } = useThemeVariant();
-  const lively = variant.motion !== "calm";
-
   return (
     <Section tone="muted" id="quick-links">
       <h2
@@ -73,9 +69,7 @@ export function QuickLinks() {
                 transition:
                   "transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease",
                 _hover: {
-                  transform: lively
-                    ? "translateY(-6px) scale(1.03)"
-                    : "translateY(-3px)",
+                  transform: "translateY(-6px) scale(1.03)",
                   color: "white",
                   boxShadow: "0 16px 32px rgba(26, 31, 46, 0.16)",
                 },

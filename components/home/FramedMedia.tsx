@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import { css } from "@/styled-system/css";
-import { useThemeVariant } from "@/components/layout/ThemeProvider";
 
 const navColorMap: Record<string, string> = {
   nav1: "var(--color-nav-1)",
@@ -28,14 +25,8 @@ export function FramedMedia({
   size = "md",
   className,
 }: Props) {
-  const { variant } = useThemeVariant();
-  const rainbow = variant.frameStyle === "rainbow";
-  const thick = variant.frameStyle === "thick" || rainbow;
   const dim = size === "sm" ? 96 : size === "lg" ? 180 : 132;
-
-  const borderColor = rainbow
-    ? undefined
-    : (navColorMap[colorToken] ?? "var(--frame-border)");
+  const borderColor = navColorMap[colorToken] ?? "var(--frame-border)";
 
   return (
     <div
@@ -48,17 +39,11 @@ export function FramedMedia({
           flexShrink: 0,
           borderRadius: "full",
           overflow: "hidden",
-          borderWidth: thick ? "6px" : "4px",
+          borderWidth: "6px",
           borderStyle: "solid",
-          borderColor: rainbow ? "transparent" : undefined,
           boxShadow: "card",
           transition:
             "transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease",
-          backgroundImage: rainbow
-            ? "linear-gradient(white, white), linear-gradient(135deg, var(--color-nav-1), var(--color-nav-3), var(--color-nav-4), var(--color-nav-5))"
-            : undefined,
-          backgroundOrigin: rainbow ? "border-box" : undefined,
-          backgroundClip: rainbow ? "padding-box, border-box" : undefined,
           _hover: {
             transform: "translateY(-4px) scale(1.04)",
             boxShadow: "0 16px 36px rgba(26, 31, 46, 0.18)",
@@ -68,7 +53,7 @@ export function FramedMedia({
       ]
         .filter(Boolean)
         .join(" ")}
-      style={rainbow ? undefined : { borderColor }}
+      style={{ borderColor }}
     >
       <Image
         src={src}
