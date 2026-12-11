@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { css } from "@/styled-system/css";
-import { safety, school } from "@/lib/content/home";
+import { footerLinks, safety, school } from "@/lib/content/home";
 import { Container } from "./Container";
 
 export function SiteFooter() {
@@ -16,7 +17,7 @@ export function SiteFooter() {
         className={css({
           display: "grid",
           gap: "8",
-          gridTemplateColumns: { base: "1fr", md: "1.2fr 1fr" },
+          gridTemplateColumns: { base: "1fr", md: "1.1fr 1fr 1fr" },
         })}
       >
         <div>
@@ -54,6 +55,43 @@ export function SiteFooter() {
             {school.officeHoursNote}
           </p>
         </div>
+
+        <nav aria-label="Footer">
+          <h3 className={css({ fontSize: "1.1rem", m: 0, mb: "3" })}>
+            School pages
+          </h3>
+          <ul
+            className={css({
+              listStyle: "none",
+              m: 0,
+              p: 0,
+              display: "grid",
+              gap: "2",
+              gridTemplateColumns: { base: "1fr", sm: "repeat(2, 1fr)" },
+              fontSize: "0.92rem",
+            })}
+          >
+            {footerLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={css({
+                    color: "utility.fg",
+                    textDecoration: "none",
+                    opacity: 0.92,
+                    _hover: {
+                      opacity: 1,
+                      textDecoration: "underline",
+                      textUnderlineOffset: "3px",
+                    },
+                  })}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div>
           <h3 className={css({ fontSize: "1.1rem", m: 0, mb: "3" })}>

@@ -148,11 +148,30 @@ export const navItems = [
     href: "/information-for-parents",
     colorToken: "nav2" as const,
   },
-  { label: "News", href: "/news-info", colorToken: "nav3" as const },
-  { label: "Documents", href: "/policies", colorToken: "nav4" as const },
   { label: "ALN", href: "/aln", colorToken: "nav5" as const },
+  {
+    label: "Pupil Council",
+    href: "/pupil-council",
+    colorToken: "nav3" as const,
+  },
   { label: "Contact", href: "/contact", colorToken: "nav6" as const },
 ];
+
+export const footerLinks = [
+  { label: "Curriculum", href: "/curriculum-2022" },
+  { label: "Parent Info", href: "/information-for-parents" },
+  {
+    label: "Termly Information Sheets",
+    href: "/parent-termly-information-sheets",
+  },
+  { label: "ParentPay", href: "/parentpay" },
+  { label: "School Intervention Links", href: "/school-intervention-links" },
+  { label: "News", href: "/news-info" },
+  { label: "Documents & Policies", href: "/policies" },
+  { label: "ALN", href: "/aln" },
+  { label: "Pupil Council", href: "/pupil-council" },
+  { label: "Contact", href: "/contact" },
+] as const;
 
 export const quickLinks = [
   {
