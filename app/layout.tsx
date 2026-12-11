@@ -4,7 +4,7 @@ import "./globals.css";
 import "@/styled-system/styles.css";
 
 const displayHand = Caveat({
-  variable: "--font-display-hand",
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
   weight: ["600", "700"],
@@ -14,7 +14,7 @@ const body = Nunito({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600", "700"],
+  weight: ["400", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {

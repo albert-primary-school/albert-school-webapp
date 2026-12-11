@@ -109,7 +109,7 @@ export function Hero() {
       <div
         className={css({
           position: "relative",
-          zIndex: 2,
+          zIndex: 10,
           width: "100%",
         })}
       >

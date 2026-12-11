@@ -2,8 +2,6 @@
 
 /* Agreed Albert Primary School theme (Spec 008): Albert palette + Coety layout & Caveat/Nunito fonts */
 :root {
-  --font-display:
-    var(--font-display-hand), var(--font-body), system-ui, sans-serif;
   --color-brand: #148a3c;
   --color-brand-fg: #ffffff;
   --color-secondary: #ffb703;
@@ -273,6 +271,19 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes albert-nav-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.albert-nav-dropdown {
+  animation: albert-nav-fade-in 0.16s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .albert-gradient-run,
   .albert-gradient-light-run,
@@ -283,7 +294,8 @@ body {
   .albert-motto-float,
   .albert-pop-in,
   .albert-value-overlay,
-  .albert-ticker-track {
+  .albert-ticker-track,
+  .albert-nav-dropdown {
     animation: none !important;
   }
 

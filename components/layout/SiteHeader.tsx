@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { css } from "@/styled-system/css";
@@ -80,13 +81,38 @@ export function SiteNav({
 }) {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   return (
-    <div className={css({ width: "100%" })}>
+    <div
+      className={css({
+        width: "100%",
+      })}
+    >
       <div
         className={css({
           display: { base: "flex", lg: "none" },
           justifyContent: centered ? "center" : "flex-end",
-          mb: open ? "3" : "0",
         })}
       >
         <button
@@ -130,18 +156,19 @@ export function SiteNav({
         </button>
       </div>
 
+      {/* Desktop inline pill navigation (lg+) */}
       <nav
         id={navId}
         aria-label="Primary"
         className={css({
-          display: { base: open ? "block" : "none", lg: "block" },
+          display: { base: "none", lg: "block" },
         })}
       >
         <ul
           className={css({
             listStyle: "none",
             display: "flex",
-            flexDirection: { base: "column", lg: "row" },
+            flexDirection: "row",
             flexWrap: "wrap",
             justifyContent: centered ? "center" : "flex-start",
             gap: "2",
@@ -153,16 +180,15 @@ export function SiteNav({
             <li key={item.href}>
               <Link
                 href={item.href}
-                onClick={() => setOpen(false)}
                 className={css({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   minH: "40px",
-                  px: { base: "3", lg: "4" },
+                  px: "4",
                   borderRadius: "full",
                   fontWeight: "700",
-                  fontSize: { base: "0.95rem", lg: "0.88rem" },
+                  fontSize: "0.88rem",
                   letterSpacing: "0.02em",
                   color: "white",
                   boxShadow: "0 3px 0 rgba(0,0,0,0.14)",
@@ -182,6 +208,181 @@ export function SiteNav({
           ))}
         </ul>
       </nav>
+
+      {/* Mobile/tablet full-screen overlay menu (< lg) */}
+      {open && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
+              className={`albert-nav-dropdown ${css({
+                display: { base: "flex", lg: "none" },
+                flexDirection: "column",
+                position: "fixed",
+                inset: 0,
+                zIndex: 100,
+                bg: "rgba(255, 255, 255, 0.98)",
+                backdropFilter: "blur(14px)",
+                overflowY: "auto",
+              })}`}
+            >
+              <div
+                className={css({
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "3",
+                  px: "5",
+                  py: "4",
+                  borderBottomWidth: "1px",
+                  borderBottomStyle: "solid",
+                  borderBottomColor: "border",
+                  bg: "surface.muted",
+                })}
+              >
+                <Link
+                  href="/"
+                  onClick={() => setOpen(false)}
+                  className={css({
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "2.5",
+                    textDecoration: "none",
+                  })}
+                >
+                  <div
+                    className={css({
+                      width: "40px",
+                      height: "40px",
+                      borderRadius: "full",
+                      bg: "white",
+                      p: "1",
+                      borderWidth: "2px",
+                      borderStyle: "solid",
+                      borderColor: "brand",
+                      display: "grid",
+                      placeItems: "center",
+                      overflow: "hidden",
+                      flexShrink: 0,
+                    })}
+                  >
+                    <Image
+                      src="/albert-logo.png"
+                      alt="Albert Primary School crest"
+                      width={32}
+                      height={32}
+                      className={css({
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "contain",
+                      })}
+                    />
+                  </div>
+                  <span
+                    className={css({
+                      fontFamily: "display",
+                      fontWeight: "700",
+                      fontSize: "1.6rem",
+                      color: "brand",
+                      lineHeight: "1.1",
+                    })}
+                  >
+                    {school.name}
+                  </span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close navigation menu"
+                  className={css({
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "2",
+                    minH: "44px",
+                    px: "4",
+                    py: "2",
+                    borderRadius: "md",
+                    borderWidth: "2px",
+                    borderStyle: "solid",
+                    borderColor: "brand",
+                    bg: "brand",
+                    color: "brand.fg",
+                    fontWeight: "700",
+                    fontSize: "0.95rem",
+                    cursor: "pointer",
+                  })}
+                >
+                  <span aria-hidden>✕</span>
+                  <span>Close</span>
+                </button>
+              </div>
+
+              <nav
+                aria-label="Primary mobile"
+                className={css({
+                  flex: "1 1 auto",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  px: "5",
+                  py: "6",
+                })}
+              >
+                <ul
+                  className={css({
+                    listStyle: "none",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "3",
+                    width: "100%",
+                    maxW: "26rem",
+                    mx: "auto",
+                    m: 0,
+                    p: 0,
+                  })}
+                >
+                  {navItems.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className={css({
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          minH: "50px",
+                          px: "5",
+                          borderRadius: "full",
+                          fontWeight: "700",
+                          fontSize: "1.05rem",
+                          letterSpacing: "0.02em",
+                          color: "white",
+                          boxShadow: "0 4px 0 rgba(0,0,0,0.14)",
+                          transition:
+                            "transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease",
+                          _hover: {
+                            transform: "translateY(-2px)",
+                            filter: "brightness(1.06)",
+                            boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
+                          },
+                        })}
+                        style={{
+                          backgroundColor: navColorMap[item.colorToken],
+                        }}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

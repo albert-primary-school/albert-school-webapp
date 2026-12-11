@@ -25,7 +25,7 @@ export default defineConfig({
         fonts: {
           display: {
             value:
-              "var(--font-display), var(--font-display-playful), system-ui, sans-serif",
+              "var(--font-display), var(--font-body), system-ui, sans-serif",
           },
           body: { value: "var(--font-body), system-ui, sans-serif" },
         },
