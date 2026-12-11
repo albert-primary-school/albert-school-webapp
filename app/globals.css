@@ -246,6 +246,33 @@ body {
   animation: albert-value-fade 8s ease-in-out infinite;
 }
 
+@keyframes albert-ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.albert-ticker-viewport {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.albert-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: albert-ticker-scroll 36s linear infinite;
+}
+
+.albert-ticker-viewport:hover .albert-ticker-track,
+.albert-ticker-viewport:focus-within .albert-ticker-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .albert-gradient-run,
   .albert-gradient-light-run,
@@ -255,8 +282,17 @@ body {
   .albert-wave-drift,
   .albert-motto-float,
   .albert-pop-in,
-  .albert-value-overlay {
+  .albert-value-overlay,
+  .albert-ticker-track {
     animation: none !important;
+  }
+
+  .albert-ticker-viewport {
+    overflow-x: auto;
+  }
+
+  .albert-ticker-duplicate {
+    display: none !important;
   }
 
   .albert-gradient-run,

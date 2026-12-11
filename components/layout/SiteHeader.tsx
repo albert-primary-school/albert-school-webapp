@@ -4,8 +4,63 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { css } from "@/styled-system/css";
-import { navItems, school, strapline } from "@/lib/content/home";
+import {
+  navItems,
+  school,
+  socialLinks,
+  strapline,
+  tickerItems,
+  type SocialLink,
+} from "@/lib/content/home";
 import { Container } from "./Container";
+import { NewsTicker } from "./NewsTicker";
+
+function SocialIcon({ id }: { id: SocialLink["id"] }) {
+  switch (id) {
+    case "facebook":
+      return (
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z" />
+        </svg>
+      );
+    case "twitter":
+      return (
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      );
+    case "instagram":
+      return (
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+  }
+}
 
 const navColorMap: Record<string, string> = {
   nav1: "var(--color-nav-1)",
@@ -26,27 +81,93 @@ export function SiteHeader() {
           bg: "utility",
           color: "utility.fg",
           py: "2",
-          fontSize: { base: "0.85rem", md: "0.9rem" },
+          fontSize: { base: "0.82rem", md: "0.88rem" },
         })}
       >
         <Container
           className={css({
             display: "flex",
-            flexWrap: "wrap",
-            gap: "3",
+            flexDirection: { base: "column", md: "row" },
+            gap: { base: "1.5", md: "4" },
             justifyContent: "space-between",
-            alignItems: "center",
+            alignItems: { base: "stretch", md: "center" },
+            minW: 0,
           })}
         >
-          <a
-            href={school.instagramHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <NewsTicker items={tickerItems} />
+
+          <div
+            className={css({
+              display: "flex",
+              alignItems: "center",
+              justifyContent: { base: "space-between", md: "flex-end" },
+              gap: "3",
+              flexShrink: 0,
+            })}
           >
-            Instagram {school.instagramHandle}
-          </a>
-          <div className={css({ display: "flex", gap: "4", flexWrap: "wrap" })}>
-            <a href={school.phoneHref}>Tel: {school.phone}</a>
+            <div
+              className={css({
+                display: "flex",
+                alignItems: "center",
+                gap: "1.5",
+              })}
+            >
+              {socialLinks.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  aria-label={social.label}
+                  title={social.label}
+                  target={social.external ? "_blank" : undefined}
+                  rel={social.external ? "noopener noreferrer" : undefined}
+                  className={css({
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "28px",
+                    height: "28px",
+                    borderRadius: "full",
+                    color: "utility.fg",
+                    bg: "rgba(255, 255, 255, 0.12)",
+                    transition:
+                      "background-color 0.15s ease, transform 0.15s ease",
+                    _hover: {
+                      bg: "rgba(255, 255, 255, 0.24)",
+                      transform: "translateY(-1px)",
+                    },
+                    _focusVisible: {
+                      outline: "2px solid",
+                      outlineColor: "secondary",
+                      outlineOffset: "2px",
+                    },
+                  })}
+                >
+                  <SocialIcon id={social.id} />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={school.phoneHref}
+              className={css({
+                color: "utility.fg",
+                fontWeight: "700",
+                whiteSpace: "nowrap",
+                textDecoration: "none",
+                _hover: {
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                },
+                _focusVisible: {
+                  outline: "2px solid",
+                  outlineColor: "secondary",
+                  outlineOffset: "2px",
+                  borderRadius: "sm",
+                },
+              })}
+            >
+              Tel: {school.phone}
+            </a>
           </div>
         </Container>
       </div>

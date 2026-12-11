@@ -17,6 +17,61 @@ export const school = {
     "Calls may be recorded for monitoring and quality purposes. Email is monitored during term time / office hours.",
 };
 
+export type TickerItem = {
+  id: string;
+  text: string;
+  href?: string;
+};
+
+export const tickerItems: readonly TickerItem[] = [
+  {
+    id: "newsletter-dec-2026",
+    text: "Latest Newsletter — 4th December 2026 now available",
+    href: "/news-info",
+  },
+  {
+    id: "parentpay",
+    text: "ParentPay: pay for school dinners, trips and music fees online",
+    href: "/parentpay",
+  },
+  {
+    id: "welcome-motto",
+    text: "Welcome to Albert Primary School — Belonging Together, Growing Together, Succeeding Together",
+    href: "/information-for-parents",
+  },
+  {
+    id: "termly-sheets",
+    text: "Autumn term parent information sheets available for Nursery to Year 6",
+    href: "/parent-termly-information-sheets",
+  },
+];
+
+export type SocialLink = {
+  id: "facebook" | "twitter" | "instagram";
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+export const socialLinks: readonly SocialLink[] = [
+  {
+    id: "facebook",
+    label: "Albert Primary School on Facebook",
+    href: "#",
+  },
+  {
+    id: "twitter",
+    label: "Albert Primary School on X (Twitter)",
+    href: "#",
+  },
+  {
+    id: "instagram",
+    label: `Albert Primary School on Instagram (${school.instagramHandle})`,
+    href: school.instagramHref,
+    external: true,
+  },
+];
+
 export const strapline = {
   en: "Belonging Together, Growing Together, Succeeding Together",
   cy: "Perthyn Gyda'n Gilydd, Tyfu Gyda'n Gilydd, Llwyddo Gyda'n Gilydd",
