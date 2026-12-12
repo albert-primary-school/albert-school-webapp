@@ -2,7 +2,8 @@
 
 /* Agreed Albert Primary School theme (Spec 008): Albert palette + Coety layout & Caveat/Nunito fonts */
 :root {
-  --color-brand: #148a3c;
+  /* Brand green darkened from #148A3C → #128038 for WCAG 2.1 AA contrast with white (Spec 013). */
+  --color-brand: #128038;
   --color-brand-fg: #ffffff;
   --color-secondary: #ffb703;
   --color-secondary-fg: #1a1f2e;
@@ -13,11 +14,12 @@
   --color-ink: #0f2a18;
   --color-muted: #3f5a48;
   --color-border: #b7d9c2;
-  --color-focus: #148a3c;
+  --color-focus: #128038;
   --color-utility: #0f5c2c;
   --color-utility-fg: #ffffff;
-  --color-nav-1: #148a3c;
-  --color-nav-2: #3a9f00;
+  --color-nav-1: #128038;
+  /* Darkened from #3A9F00 so white label text meets AA. */
+  --color-nav-2: #2a7800;
   --color-nav-3: #f36c21;
   --color-nav-4: #ffb703;
   --color-nav-5: #2d7a4f;
@@ -25,15 +27,15 @@
   --radius-sm: 0.65rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
-  --shadow-card: 0 12px 28px rgba(20, 138, 60, 0.14);
+  --shadow-card: 0 12px 28px rgba(18, 128, 56, 0.14);
   --space-section: 3.5rem;
   --hero-gradient: linear-gradient(
     120deg,
-    #3a9f00,
+    #2a7800,
     #7cdb3a,
     #ffb703,
     #f36c21,
-    #3a9f00
+    #2a7800
   );
   --hero-gradient-light: linear-gradient(
     120deg,
@@ -44,9 +46,9 @@
     #e8fbed
   );
   --life-bg: linear-gradient(135deg, #e6faec 0%, #fff8d6 52%, #ffe8d6 100%);
-  --wave-color: #148a3c;
+  --wave-color: #128038;
   --motto-ribbon: rgba(255, 255, 255, 0.88);
-  --frame-border: #3a9f00;
+  --frame-border: #2a7800;
 }
 
 html {

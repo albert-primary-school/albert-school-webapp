@@ -160,7 +160,7 @@ export function Hero() {
                     bg: "white",
                     display: "grid",
                     placeItems: "center",
-                    boxShadow: "0 10px 26px rgba(20, 138, 60, 0.22)",
+                    boxShadow: "0 10px 26px rgba(18, 128, 56, 0.22)",
                     overflow: "hidden",
                     p: "2",
                     flexShrink: 0,
@@ -240,7 +240,7 @@ export function Hero() {
           <path
             d="M0,18 Q720,86 1440,18"
             fill="none"
-            stroke="#148A3C"
+            stroke="var(--color-brand)"
             strokeWidth="7"
             strokeLinecap="round"
           />
@@ -378,11 +378,18 @@ export function Hero() {
                       aria-label={`Show slide ${idx + 1}: ${slide.caption}`}
                       onClick={() => setSlideIndex(idx)}
                       className={css({
-                        width: active ? "24px" : "10px",
-                        height: "10px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: "28px",
+                        height: "28px",
+                        minW: "28px",
+                        minH: "28px",
+                        p: "0",
                         borderRadius: "full",
                         border: "none",
                         cursor: "pointer",
+                        bg: "transparent",
                         transition: "all 0.2s ease",
                         _focusVisible: {
                           outline: "2px solid",
@@ -390,12 +397,23 @@ export function Hero() {
                           outlineOffset: "2px",
                         },
                       })}
-                      style={{
-                        backgroundColor: active
-                          ? "#FFB703"
-                          : "rgba(255, 255, 255, 0.72)",
-                      }}
-                    />
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={css({
+                          display: "block",
+                          width: active ? "24px" : "10px",
+                          height: "10px",
+                          borderRadius: "full",
+                          transition: "all 0.2s ease",
+                        })}
+                        style={{
+                          backgroundColor: active
+                            ? "var(--color-secondary)"
+                            : "rgba(255, 255, 255, 0.72)",
+                        }}
+                      />
+                    </button>
                   );
                 })}
               </div>

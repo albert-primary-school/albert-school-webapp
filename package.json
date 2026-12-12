@@ -17,7 +17,14 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test",
+    "audit:responsive": "playwright test e2e/responsive.spec.ts",
+    "audit:consistency": "playwright test e2e/consistency.spec.ts",
+    "audit:tokens": "node scripts/audit-tokens.mjs",
+    "audit:a11y": "playwright test e2e/a11y.spec.ts",
+    "audit:lighthouse": "lhci autorun",
+    "audit:all": "pnpm audit:tokens && pnpm test:e2e && pnpm audit:lighthouse"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -27,9 +34,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
     "@pandacss/dev": "^2.6.0",
     "@pandacss/preset-base": "2.6.0",
     "@pandacss/preset-panda": "2.6.0",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

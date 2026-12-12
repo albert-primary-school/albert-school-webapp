@@ -25,7 +25,7 @@ export default function ContactPage() {
           })}
         >
           <Card>
-            <CardTitle>{contactPage.detailsHeading}</CardTitle>
+            <CardTitle as="h2">{contactPage.detailsHeading}</CardTitle>
             <div
               className={css({
                 display: "flex",
@@ -87,7 +87,7 @@ export default function ContactPage() {
           </Card>
 
           <Card>
-            <CardTitle>{contactPage.enquiriesHeading}</CardTitle>
+            <CardTitle as="h2">{contactPage.enquiriesHeading}</CardTitle>
             <CardBody>{contactPage.enquiriesBody}</CardBody>
             <p
               className={css({

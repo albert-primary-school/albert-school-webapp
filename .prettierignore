@@ -7,3 +7,8 @@ pnpm-lock.yaml
 package-lock.json
 *.tsbuildinfo
 next-env.d.ts
+playwright-report
+test-results
+.lighthouseci
+albert-primary-handoff.md
+styled-system

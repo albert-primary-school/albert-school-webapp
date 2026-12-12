@@ -72,6 +72,16 @@ const navColorMap: Record<string, string> = {
   nav6: "var(--color-nav-6)",
 };
 
+/** Light pills (orange/amber) need dark ink text for WCAG AA contrast. */
+const navFgMap: Record<string, string> = {
+  nav1: "#ffffff",
+  nav2: "#ffffff",
+  nav3: "var(--color-ink)",
+  nav4: "var(--color-ink)",
+  nav5: "#ffffff",
+  nav6: "#ffffff",
+};
+
 export function SiteNav({
   centered = false,
   navId = "site-nav",
@@ -190,7 +200,6 @@ export function SiteNav({
                   fontWeight: "700",
                   fontSize: "0.88rem",
                   letterSpacing: "0.02em",
-                  color: "white",
                   boxShadow: "0 3px 0 rgba(0,0,0,0.14)",
                   transition:
                     "transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease",
@@ -200,7 +209,10 @@ export function SiteNav({
                     boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
                   },
                 })}
-                style={{ backgroundColor: navColorMap[item.colorToken] }}
+                style={{
+                  backgroundColor: navColorMap[item.colorToken],
+                  color: navFgMap[item.colorToken],
+                }}
               >
                 {item.label}
               </Link>
@@ -359,7 +371,6 @@ export function SiteNav({
                           fontWeight: "700",
                           fontSize: "1.05rem",
                           letterSpacing: "0.02em",
-                          color: "white",
                           boxShadow: "0 4px 0 rgba(0,0,0,0.14)",
                           transition:
                             "transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease",
@@ -371,6 +382,7 @@ export function SiteNav({
                         })}
                         style={{
                           backgroundColor: navColorMap[item.colorToken],
+                          color: navFgMap[item.colorToken],
                         }}
                       >
                         {item.label}
@@ -427,7 +439,7 @@ export function SiteHeader({
               className={css({
                 display: "flex",
                 alignItems: "center",
-                gap: "1.5",
+                gap: "2",
               })}
             >
               {socialLinks.map((social) => (
@@ -442,8 +454,11 @@ export function SiteHeader({
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: "28px",
-                    height: "28px",
+                    width: "36px",
+                    height: "36px",
+                    minW: "36px",
+                    minH: "36px",
+                    flexShrink: 0,
                     borderRadius: "full",
                     color: "utility.fg",
                     bg: "rgba(255, 255, 255, 0.12)",

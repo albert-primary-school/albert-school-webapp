@@ -15,9 +15,15 @@ export function Card({ children, className, as: Tag = "article" }: Props) {
   );
 }
 
-export function CardTitle({ children }: { children: React.ReactNode }) {
+export function CardTitle({
+  children,
+  as: Tag = "h3",
+}: {
+  children: React.ReactNode;
+  as?: "h2" | "h3";
+}) {
   return (
-    <h3
+    <Tag
       className={css({
         fontFamily: "display",
         fontSize: { base: "1.35rem", md: "1.5rem" },
@@ -27,7 +33,7 @@ export function CardTitle({ children }: { children: React.ReactNode }) {
       })}
     >
       {children}
-    </h3>
+    </Tag>
   );
 }
 

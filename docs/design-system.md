@@ -34,7 +34,7 @@ Content max-width ~72rem (`Container`). Heroes may stay full-bleed.
 
 Defined in `app/globals.css` `:root` and mapped in `panda.config.ts`:
 
-- Brand green: `--color-brand` (`#148A3C`), dark green utility bar: `--color-utility` (`#0F5C2C`)
+- Brand green: `--color-brand` (`#128038`, WCAG AA with white), dark green utility bar: `--color-utility` (`#0F5C2C`)
 - Secondary amber: `--color-secondary` (`#FFB703`), accent orange: `--color-accent` (`#F36C21`)
 - Surfaces: `--color-surface` (`#FFFFFF`), `--color-surface-muted` (`#EAF7EE`), `--color-header-bg` (`#E2F6E8`)
 - Navigation colour blocks: `--color-nav-1`…`--color-nav-6`

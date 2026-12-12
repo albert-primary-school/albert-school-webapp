@@ -34,7 +34,7 @@ const cardColumns = [
       { title: "Newsletter — 6th November 2026", sub: "Parent & PTA updates" },
     ],
     href: "/news-info",
-    cta: "Read More",
+    cta: "View school newsletters",
   },
   {
     id: "dates-payments",
@@ -48,7 +48,7 @@ const cardColumns = [
       { title: "School Menu & Admissions", sub: "Vale of Glamorgan guidance" },
     ],
     href: "/information-for-parents",
-    cta: "Read More",
+    cta: "Browse parent information",
   },
   {
     id: "community",
@@ -62,7 +62,7 @@ const cardColumns = [
     ],
     href: school.instagramHref,
     external: true,
-    cta: "Read More",
+    cta: "Follow us on Instagram",
   },
 ];
 

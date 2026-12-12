@@ -44,7 +44,7 @@ export default function SchoolInterventionLinksPage() {
         >
           {interventionLinksPage.resources.map((item) => (
             <Card key={item.id}>
-              <CardTitle>{item.title}</CardTitle>
+              <CardTitle as="h2">{item.title}</CardTitle>
               <CardBody>{item.description}</CardBody>
               <LinkButton
                 href={item.href}

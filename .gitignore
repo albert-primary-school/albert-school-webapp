@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Panda
 styled-system
+
+# Audits & E2E
+/playwright-report/
+/test-results/
+/.lighthouseci/
+
