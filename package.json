@@ -24,9 +24,11 @@
     "audit:tokens": "node scripts/audit-tokens.mjs",
     "audit:a11y": "playwright test e2e/a11y.spec.ts",
     "audit:lighthouse": "lhci autorun",
-    "audit:all": "pnpm audit:tokens && pnpm test:e2e && pnpm audit:lighthouse"
+    "audit:all": "pnpm audit:tokens && pnpm test:e2e && pnpm audit:lighthouse",
+    "db:ping": "node --env-file=.env.local scripts/db-ping.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-aria-components": "^1.23.0",

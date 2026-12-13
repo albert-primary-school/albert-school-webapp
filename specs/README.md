@@ -22,3 +22,18 @@ Examples: `001-hello-world-scaffold.md`, `002-homepage-content.md`.
 ## Status values
 
 Use one of: `proposed`, `in-progress`, `done`, `superseded`.
+
+## CMS workstream (Specs 014–021)
+
+Accounts checklist and phase → spec map: [`cms-accounts-and-phases.md`](./cms-accounts-and-phases.md).
+
+| Spec                                      | Topic                     |
+| ----------------------------------------- | ------------------------- |
+| [014](./014-neon-db-smoke-test.md)        | Neon DB smoke test        |
+| [015](./015-payload-cms-foundation.md)    | Embedded Payload `/admin` |
+| [016](./016-cms-collections-and-media.md) | Collections + R2 media    |
+| [017](./017-class-calendar-and-ics.md)    | Class calendar + `.ics`   |
+| [018](./018-cms-backed-public-content.md) | CMS-backed public content |
+| [019](./019-pwa-install-shell.md)         | PWA install shell         |
+| [020](./020-web-push-and-reminders.md)    | Web Push + cron reminders |
+| [021](./021-cms-hardening-and-launch.md)  | Hardening & launch        |
