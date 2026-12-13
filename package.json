@@ -2,6 +2,7 @@
   "name": "albert-school-webapp",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=20.9.0"
@@ -25,11 +26,19 @@
     "audit:a11y": "playwright test e2e/a11y.spec.ts",
     "audit:lighthouse": "lhci autorun",
     "audit:all": "pnpm audit:tokens && pnpm test:e2e && pnpm audit:lighthouse",
-    "db:ping": "node --env-file=.env.local scripts/db-ping.mjs"
+    "db:ping": "node --env-file=.env.local scripts/db-ping.mjs",
+    "payload": "NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
+    "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "@payloadcms/db-postgres": "3.96.0",
+    "@payloadcms/next": "3.96.0",
+    "dotenv": "^18.0.10",
+    "graphql": "^16.15.0",
     "next": "16.5.1",
+    "payload": "3.96.0",
     "react": "19.3.1",
     "react-aria-components": "^1.23.0",
     "react-dom": "19.3.1",
@@ -52,6 +61,7 @@
     "lint-staged": "^16",
     "postcss": "^8.5.34",
     "prettier": "^3",
+    "sass": "^1.109.0",
     "server-only": "^0.0.1",
     "typescript": "^5"
   },
