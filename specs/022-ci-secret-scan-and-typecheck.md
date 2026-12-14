@@ -48,3 +48,4 @@ Node 20 deprecation annotations on Actions v4 are warnings only and are out of s
 - Touched `.github/workflows/ci.yml` and `app/(frontend)/layout.tsx` for the fix; documented in this spec.
 - Explicit `pnpm panda` in the audit job is unnecessary because `prebuild` already runs Panda before `pnpm build`.
 - Do not weaken secret-scan coverage or skip typecheck to “make CI green.”
+- Follow-up after Spec 022 landed: CI `pnpm audit --prod --audit-level=high` failed on transitive `dompurify@3.4.17` via `@payloadcms/ui` → Monaco (`GHSA-hrxw-jjj6-2g2j`). Pin with `pnpm.overrides.dompurify` to `>=3.5.1` until Payload/Monaco ships a patched range.
