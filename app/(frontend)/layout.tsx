@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Nunito, Caveat } from "next/font/google";
 import "./globals.css";
 import "@/styled-system/styles.css";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     "Belonging Together, Growing Together, Succeeding Together — Albert Primary School, Penarth.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${displayHand.variable} ${body.variable}`}>
       <body>{children}</body>

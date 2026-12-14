@@ -37,3 +37,9 @@ Accounts checklist and phase → spec map: [`cms-accounts-and-phases.md`](./cms-
 | [019](./019-pwa-install-shell.md)         | PWA install shell         |
 | [020](./020-web-push-and-reminders.md)    | Web Push + cron reminders |
 | [021](./021-cms-hardening-and-launch.md)  | Hardening & launch        |
+
+## CI reliability
+
+| Spec                                         | Topic                                         |
+| -------------------------------------------- | --------------------------------------------- |
+| [022](./022-ci-secret-scan-and-typecheck.md) | Fix gitleaks install + Panda before typecheck |
