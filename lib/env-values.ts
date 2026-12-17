@@ -7,6 +7,10 @@ import { z } from "zod";
  *
  * Optional push/cron vars are empty-string-tolerant so builds work before
  * Spec 020 secrets are set; push/cron routes check at runtime.
+ *
+ * GitHub Actions has no Neon secrets. During CI/`next build` without real
+ * DATABASE_* / PAYLOAD_SECRET, we inject non-functional placeholders so the
+ * compile can finish. Runtime (Vercel / `.env.local`) must still set real values.
  */
 export const envSchema = z.object({
   NODE_ENV: z
@@ -29,12 +33,43 @@ export const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
+/** Placeholders only — not a real database; never use in production runtime. */
+const CI_BUILD_PLACEHOLDERS = {
+  DATABASE_URL: "postgresql://ci:ci@127.0.0.1:5432/ci",
+  DATABASE_URL_POOLED: "postgresql://ci:ci@127.0.0.1:5432/ci",
+  PAYLOAD_SECRET: "ci-build-placeholder-secret-min-32-chars",
+} as const;
+
+function missingRequiredSecrets(source: NodeJS.ProcessEnv): boolean {
+  return (
+    !source.DATABASE_URL ||
+    !source.DATABASE_URL_POOLED ||
+    !source.PAYLOAD_SECRET
+  );
+}
+
+function allowBuildPlaceholders(source: NodeJS.ProcessEnv): boolean {
+  // Only CI / next build collection — never mask missing secrets on Vercel runtime.
+  return (
+    missingRequiredSecrets(source) &&
+    (source.CI === "true" || source.NEXT_PHASE === "phase-production-build")
+  );
+}
+
 export function readValidatedEnv(source: NodeJS.ProcessEnv = process.env): Env {
+  const usePlaceholders = allowBuildPlaceholders(source);
+
   return envSchema.parse({
     NODE_ENV: source.NODE_ENV,
-    DATABASE_URL: source.DATABASE_URL,
-    DATABASE_URL_POOLED: source.DATABASE_URL_POOLED,
-    PAYLOAD_SECRET: source.PAYLOAD_SECRET,
+    DATABASE_URL: usePlaceholders
+      ? CI_BUILD_PLACEHOLDERS.DATABASE_URL
+      : source.DATABASE_URL,
+    DATABASE_URL_POOLED: usePlaceholders
+      ? CI_BUILD_PLACEHOLDERS.DATABASE_URL_POOLED
+      : source.DATABASE_URL_POOLED,
+    PAYLOAD_SECRET: usePlaceholders
+      ? CI_BUILD_PLACEHOLDERS.PAYLOAD_SECRET
+      : source.PAYLOAD_SECRET,
     NEXT_PUBLIC_VAPID_PUBLIC_KEY: source.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
     VAPID_PRIVATE_KEY: source.VAPID_PRIVATE_KEY,
     VAPID_SUBJECT: source.VAPID_SUBJECT,
@@ -48,4 +83,8 @@ export function hasVapidConfig(env: Env): boolean {
     env.VAPID_PRIVATE_KEY &&
     env.VAPID_SUBJECT,
   );
+}
+
+export function isCiBuildPlaceholderDb(env: Env = readValidatedEnv()): boolean {
+  return env.DATABASE_URL_POOLED === CI_BUILD_PLACEHOLDERS.DATABASE_URL_POOLED;
 }

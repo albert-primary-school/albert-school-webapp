@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { CalendarEventLike } from "@/lib/calendar/dates";
+import { isCiBuildPlaceholderDb } from "@/lib/env-values";
 import { getPayloadClient } from "@/lib/server/payload";
 import type { Class, Event, Notice } from "@/payload-types";
 
@@ -33,58 +34,91 @@ export function toCalendarEvent(event: Event): CalendarEventLike {
   };
 }
 
+async function withCmsFallback<T>(
+  label: string,
+  fallback: T,
+  run: () => Promise<T>,
+): Promise<T> {
+  // Skip opening a socket when CI/build injected placeholder DB URLs.
+  if (isCiBuildPlaceholderDb()) {
+    return fallback;
+  }
+
+  try {
+    return await run();
+  } catch (error) {
+    // `next build` may still import/collect routes without a live DB.
+    if (
+      process.env.CI === "true" ||
+      process.env.NEXT_PHASE === "phase-production-build"
+    ) {
+      console.warn(`[cms] ${label} unavailable during build:`, error);
+      return fallback;
+    }
+    throw error;
+  }
+}
+
 export async function getAllClasses(): Promise<Class[]> {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "classes",
-    depth: 0,
-    limit: 50,
-    sort: "sortOrder",
-    overrideAccess: true,
+  return withCmsFallback("getAllClasses", [], async () => {
+    const payload = await getPayloadClient();
+    const result = await payload.find({
+      collection: "classes",
+      depth: 0,
+      limit: 50,
+      sort: "sortOrder",
+      overrideAccess: true,
+    });
+    return result.docs;
   });
-  return result.docs;
 }
 
 export async function getClassBySlug(slug: string): Promise<Class | null> {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "classes",
-    where: { slug: { equals: slug } },
-    depth: 0,
-    limit: 1,
-    overrideAccess: true,
+  return withCmsFallback("getClassBySlug", null, async () => {
+    const payload = await getPayloadClient();
+    const result = await payload.find({
+      collection: "classes",
+      where: { slug: { equals: slug } },
+      depth: 0,
+      limit: 1,
+      overrideAccess: true,
+    });
+    return result.docs[0] ?? null;
   });
-  return result.docs[0] ?? null;
 }
 
 export async function getAllEvents(): Promise<CalendarEventLike[]> {
-  const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "events",
-    depth: 1,
-    limit: 500,
-    overrideAccess: true,
+  return withCmsFallback("getAllEvents", [], async () => {
+    const payload = await getPayloadClient();
+    const result = await payload.find({
+      collection: "events",
+      depth: 1,
+      limit: 500,
+      overrideAccess: true,
+    });
+    return result.docs.map(toCalendarEvent);
   });
-  return result.docs.map(toCalendarEvent);
 }
 
 export async function getNoticesForClass(slug: string): Promise<Notice[]> {
-  const payload = await getPayloadClient();
-  const schoolClass = await getClassBySlug(slug);
-  if (!schoolClass) return [];
+  return withCmsFallback("getNoticesForClass", [], async () => {
+    const payload = await getPayloadClient();
+    const schoolClass = await getClassBySlug(slug);
+    if (!schoolClass) return [];
 
-  const result = await payload.find({
-    collection: "notices",
-    depth: 1,
-    limit: 50,
-    sort: "-updatedAt",
-    overrideAccess: true,
-    where: {
-      or: [
-        { isWholeSchool: { equals: true } },
-        { classes: { contains: schoolClass.id } },
-      ],
-    },
+    const result = await payload.find({
+      collection: "notices",
+      depth: 1,
+      limit: 50,
+      sort: "-updatedAt",
+      overrideAccess: true,
+      where: {
+        or: [
+          { isWholeSchool: { equals: true } },
+          { classes: { contains: schoolClass.id } },
+        ],
+      },
+    });
+    return result.docs;
   });
-  return result.docs;
 }
