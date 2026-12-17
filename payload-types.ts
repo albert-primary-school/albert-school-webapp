@@ -68,6 +68,13 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    classes: Class;
+    events: Event;
+    notices: Notice;
+    news: News;
+    media: Media;
+    documents: Document;
+    "push-subscriptions": PushSubscription;
     "payload-kv": PayloadKv;
     "payload-locked-documents": PayloadLockedDocument;
     "payload-preferences": PayloadPreference;
@@ -76,6 +83,14 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    classes: ClassesSelect<false> | ClassesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
+    notices: NoticesSelect<false> | NoticesSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    "push-subscriptions":
+      PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-locked-documents":
       PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -151,6 +166,208 @@ export interface User {
   collection: "users";
 }
 /**
+ * Year groups and classes (Nursery–Year 6).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "classes".
+ */
+export interface Class {
+  id: number;
+  /**
+   * URL slug, e.g. nursery, reception, year-1 … year-6.
+   */
+  slug: string;
+  name: string;
+  /**
+   * Display name only (no personal contact details).
+   */
+  teacher: string;
+  /**
+   * Hex or theme token for badges (e.g. #128038).
+   */
+  colour: string;
+  /**
+   * Display order (Nursery first → Year 6).
+   */
+  sortOrder: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Class calendar events and weekly routines.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  type:
+    | "pe"
+    | "swimming"
+    | "library"
+    | "trip"
+    | "non-uniform"
+    | "assembly"
+    | "holiday"
+    | "event";
+  /**
+   * Show on every class calendar and feed.
+   */
+  isWholeSchool?: boolean | null;
+  /**
+   * Target classes (ignored when whole-school).
+   */
+  classes?: (number | Class)[] | null;
+  /**
+   * Start date (or single date for one-off events).
+   */
+  date: string;
+  /**
+   * Optional HH:mm in Europe/London. Leave blank for all-day.
+   */
+  time?: string | null;
+  repeatWeekly?: boolean | null;
+  /**
+   * 0 = Sunday … 6 = Saturday.
+   */
+  repeatWeekday?: number | null;
+  /**
+   * Last date inclusive for weekly repeats.
+   */
+  repeatUntil?: string | null;
+  /**
+   * Optional parent-facing detail (no pupil names).
+   */
+  note?: string | null;
+  /**
+   * ICS VALARM + evening-before push reminder.
+   */
+  reminder?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Short class or whole-school notices for parents.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices".
+ */
+export interface Notice {
+  id: number;
+  title: string;
+  body: string;
+  isWholeSchool?: boolean | null;
+  classes?: (number | Class)[] | null;
+  urgent?: boolean | null;
+  /**
+   * When ticked, send Web Push to matching followers on save.
+   */
+  sendPush?: boolean | null;
+  /**
+   * Set automatically after a successful push send.
+   */
+  pushSentAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * News and newsletter-style updates for the public site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  title: string;
+  date: string;
+  tag: string;
+  summary: string;
+  /**
+   * Plain text for now; rich text can follow in Spec 018.
+   */
+  body: string;
+  /**
+   * Unpublished items stay off the public site.
+   */
+  published?: boolean | null;
+  image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Images for news and pages. Local disk for now; Cloudflare R2 when credentials are set.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Accessible description of the image.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * PDFs and files for parents (policies, letters, forms). Local disk until R2 is connected.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
+  category: "policies" | "letters" | "forms" | "term-dates" | "other";
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Anonymous Web Push tokens. API-managed; admins may view counts for debug only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions".
+ */
+export interface PushSubscription {
+  id: number;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  /**
+   * Array of followed class slugs, e.g. ["year-3"].
+   */
+  classes:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -173,10 +390,39 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
-  document?: {
-    relationTo: "users";
-    value: number | User;
-  } | null;
+  document?:
+    | ({
+        relationTo: "users";
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: "classes";
+        value: number | Class;
+      } | null)
+    | ({
+        relationTo: "events";
+        value: number | Event;
+      } | null)
+    | ({
+        relationTo: "notices";
+        value: number | Notice;
+      } | null)
+    | ({
+        relationTo: "news";
+        value: number | News;
+      } | null)
+    | ({
+        relationTo: "media";
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: "documents";
+        value: number | Document;
+      } | null)
+    | ({
+        relationTo: "push-subscriptions";
+        value: number | PushSubscription;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: "users";
@@ -242,6 +488,117 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "classes_select".
+ */
+export interface ClassesSelect<T extends boolean = true> {
+  slug?: T;
+  name?: T;
+  teacher?: T;
+  colour?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  type?: T;
+  isWholeSchool?: T;
+  classes?: T;
+  date?: T;
+  time?: T;
+  repeatWeekly?: T;
+  repeatWeekday?: T;
+  repeatUntil?: T;
+  note?: T;
+  reminder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices_select".
+ */
+export interface NoticesSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  isWholeSchool?: T;
+  classes?: T;
+  urgent?: T;
+  sendPush?: T;
+  pushSentAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  title?: T;
+  date?: T;
+  tag?: T;
+  summary?: T;
+  body?: T;
+  published?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions_select".
+ */
+export interface PushSubscriptionsSelect<T extends boolean = true> {
+  endpoint?: T;
+  p256dh?: T;
+  auth?: T;
+  classes?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

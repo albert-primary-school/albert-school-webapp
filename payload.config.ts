@@ -4,6 +4,13 @@ import path from "path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 
+import { Classes } from "./collections/Classes";
+import { Documents } from "./collections/Documents";
+import { Events } from "./collections/Events";
+import { Media } from "./collections/Media";
+import { News } from "./collections/News";
+import { Notices } from "./collections/Notices";
+import { PushSubscriptions } from "./collections/PushSubscriptions";
 import { Users } from "./collections/Users";
 import { readValidatedEnv } from "./lib/env-values";
 import { withExplicitPgSslMode } from "./lib/postgres-url";
@@ -26,7 +33,16 @@ export default buildConfig({
       titleSuffix: " · Albert Primary CMS",
     },
   },
-  collections: [Users],
+  collections: [
+    Users,
+    Classes,
+    Events,
+    Notices,
+    News,
+    Media,
+    Documents,
+    PushSubscriptions,
+  ],
   // English only — do not enable Welsh/`cy` in this phase (Spec 015).
   secret: env.PAYLOAD_SECRET,
   typescript: {

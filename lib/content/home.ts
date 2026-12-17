@@ -148,18 +148,17 @@ export const navItems = [
     href: "/information-for-parents",
     colorToken: "nav2" as const,
   },
+  { label: "Classes", href: "/classes", colorToken: "nav3" as const },
+  { label: "Calendar", href: "/calendar", colorToken: "nav4" as const },
   { label: "ALN", href: "/aln", colorToken: "nav5" as const },
-  {
-    label: "Pupil Council",
-    href: "/pupil-council",
-    colorToken: "nav3" as const,
-  },
   { label: "Contact", href: "/contact", colorToken: "nav6" as const },
 ];
 
 export const footerLinks = [
   { label: "Curriculum", href: "/curriculum-2022" },
   { label: "Parent Info", href: "/information-for-parents" },
+  { label: "Classes", href: "/classes" },
+  { label: "Calendar", href: "/calendar" },
   {
     label: "Termly Information Sheets",
     href: "/parent-termly-information-sheets",

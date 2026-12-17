@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { css } from "@/styled-system/css";
 import { PageShell } from "@/components/layout/PageShell";
 import { Section } from "@/components/layout/Section";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import { Card, CardBody, CardTitle } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { parentsHubPage } from "@/lib/content/parents";
@@ -15,6 +16,38 @@ export default function InformationForParentsPage() {
   return (
     <PageShell title={parentsHubPage.title} subtitle={parentsHubPage.subtitle}>
       <Section>
+        <h2
+          className={css({
+            fontFamily: "display",
+            fontSize: { base: "1.8rem", md: "2.2rem" },
+            color: "brand",
+            m: 0,
+            mb: "3",
+          })}
+        >
+          Install the school app
+        </h2>
+        <p className={css({ color: "muted", maxW: "40rem", mb: "4" })}>
+          Add Albert Primary to your home screen for class calendars and
+          optional notifications. On iPhone, tap Share then Add to Home Screen,
+          then open the app from your home screen before enabling notifications.
+          Android Chrome can install in one tap.
+        </p>
+        <div
+          className={css({
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "3",
+            mb: "8",
+            alignItems: "center",
+          })}
+        >
+          <InstallAppButton />
+          <LinkButton href="/classes" variant="outline" size="sm">
+            Browse classes
+          </LinkButton>
+        </div>
+
         <h2
           className={css({
             fontFamily: "display",

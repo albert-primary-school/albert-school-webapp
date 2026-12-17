@@ -27,6 +27,7 @@
     "audit:lighthouse": "lhci autorun",
     "audit:all": "pnpm audit:tokens && pnpm test:e2e && pnpm audit:lighthouse",
     "db:ping": "node --env-file=.env.local scripts/db-ping.mjs",
+    "seed:demo": "tsx --env-file=.env.local scripts/seed-demo.mjs",
     "payload": "NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap"
@@ -42,6 +43,7 @@
     "react": "19.3.1",
     "react-aria-components": "^1.23.0",
     "react-dom": "19.3.1",
+    "web-push": "^3.6.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -54,6 +56,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "^10",
@@ -63,6 +66,7 @@
     "prettier": "^3",
     "sass": "^1.109.0",
     "server-only": "^0.0.1",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "lint-staged": {

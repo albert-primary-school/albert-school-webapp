@@ -49,3 +49,7 @@ styled-system
 /test-results/
 /.lighthouseci/
 
+# Payload local uploads (Spec 016 — until R2)
+/media
+/documents
+
