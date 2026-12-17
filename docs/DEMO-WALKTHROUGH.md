@@ -11,9 +11,10 @@
      - `VAPID_SUBJECT` (`mailto:office@albertprimary.co.uk`)
      - `CRON_SECRET`
 3. Redeploy so the new env vars are live.
-4. Locally (against the same Neon DB already seeded): `pnpm seed:demo` if you need to refresh demo rows.
-5. Warm the site: open `/`, `/classes`, `/admin` once before the meeting.
-6. Prefer **Android Chrome** for the live push demo. Rehearse iOS Share → Add to Home Screen if needed.
+4. Confirm the GitHub commit shows a **green Vercel deploy check** (separate from GitHub Actions CI). CI green alone does not mean Production updated.
+5. Locally (against the same Neon DB already seeded): `pnpm seed:demo` if you need to refresh demo rows.
+6. Warm the site: open `/`, `/classes`, `/admin` once before the meeting.
+7. Prefer **Android Chrome** for the live push demo. Rehearse iOS Share → Add to Home Screen if needed.
 
 ## Live script (~5 minutes)
 
@@ -29,6 +30,13 @@
 ## After R2 arrives
 
 Wire `@payloadcms/storage-s3` with `R2_*` env names in `.env.example` / Vercel. Local `/media` and `/documents` folders are temporary until then.
+
+## Troubleshooting deploy status
+
+- **CI green ≠ Vercel live.** GitHub Actions builds with dummy DB URLs; Vercel uses real env. A failed Vercel build leaves the previous Production deploy online (so `/admin` or `/classes` can 404).
+- Watch the **Vercel status check** on the commit/PR, and enable **failed deployment** notifications in Vercel (Project/Team → Notifications) so email fires when the deploy fails.
+- If the Vercel build log shows `Invalid URL` for `DATABASE_URL` / `DATABASE_URL_POOLED`, the values are present but malformed — paste full Neon `postgresql://` strings with **no quotes**, then Redeploy.
+- Optional: require the Vercel check on `main` in GitHub branch protection so “done” means deploy succeeded, not only CI.
 
 ## Out of this demo
 

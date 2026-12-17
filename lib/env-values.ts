@@ -59,22 +59,48 @@ function allowBuildPlaceholders(source: NodeJS.ProcessEnv): boolean {
 export function readValidatedEnv(source: NodeJS.ProcessEnv = process.env): Env {
   const usePlaceholders = allowBuildPlaceholders(source);
 
-  return envSchema.parse({
-    NODE_ENV: source.NODE_ENV,
-    DATABASE_URL: usePlaceholders
-      ? CI_BUILD_PLACEHOLDERS.DATABASE_URL
-      : source.DATABASE_URL,
-    DATABASE_URL_POOLED: usePlaceholders
-      ? CI_BUILD_PLACEHOLDERS.DATABASE_URL_POOLED
-      : source.DATABASE_URL_POOLED,
-    PAYLOAD_SECRET: usePlaceholders
-      ? CI_BUILD_PLACEHOLDERS.PAYLOAD_SECRET
-      : source.PAYLOAD_SECRET,
-    NEXT_PUBLIC_VAPID_PUBLIC_KEY: source.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
-    VAPID_PRIVATE_KEY: source.VAPID_PRIVATE_KEY,
-    VAPID_SUBJECT: source.VAPID_SUBJECT,
-    CRON_SECRET: source.CRON_SECRET,
-  });
+  try {
+    return envSchema.parse({
+      NODE_ENV: source.NODE_ENV,
+      DATABASE_URL: usePlaceholders
+        ? CI_BUILD_PLACEHOLDERS.DATABASE_URL
+        : source.DATABASE_URL,
+      DATABASE_URL_POOLED: usePlaceholders
+        ? CI_BUILD_PLACEHOLDERS.DATABASE_URL_POOLED
+        : source.DATABASE_URL_POOLED,
+      PAYLOAD_SECRET: usePlaceholders
+        ? CI_BUILD_PLACEHOLDERS.PAYLOAD_SECRET
+        : source.PAYLOAD_SECRET,
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: source.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
+      VAPID_PRIVATE_KEY: source.VAPID_PRIVATE_KEY,
+      VAPID_SUBJECT: source.VAPID_SUBJECT,
+      CRON_SECRET: source.CRON_SECRET,
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      throw new Error(formatEnvValidationError(error), { cause: error });
+    }
+    throw error;
+  }
+}
+
+function formatEnvValidationError(error: z.ZodError): string {
+  const paths = error.issues.map((issue) => issue.path.join("."));
+  const dbUrlBroken = paths.some(
+    (path) => path === "DATABASE_URL" || path === "DATABASE_URL_POOLED",
+  );
+
+  if (dbUrlBroken) {
+    return (
+      "Invalid DATABASE_URL or DATABASE_URL_POOLED: the value is set but is not a valid URL. " +
+      "In Vercel → Project → Settings → Environment Variables, paste the full Neon " +
+      "`postgres://` or `postgresql://` connection string with no wrapping quotes or extra whitespace. " +
+      "GitHub Actions CI can stay green while a bad Vercel env fails the deploy — watch the Vercel " +
+      "commit check / failed-deploy notification, not only CI."
+    );
+  }
+
+  return `Invalid server environment (${paths.filter(Boolean).join(", ") || "unknown fields"}).`;
 }
 
 export function hasVapidConfig(env: Env): boolean {
