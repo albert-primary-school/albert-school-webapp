@@ -45,3 +45,4 @@ Make the site installable as a Progressive Web App so parents can add Albert Pri
 
 - Prefer minimal SW surface: push + notification click first; avoid aggressive offline caching of authenticated or admin routes.
 - iOS requires Add to Home Screen before Web Push works — document that clearly for parents.
+- The manifest must live at `app/manifest.ts` (root of `app/`), not inside a route group such as `app/(frontend)/` — otherwise Next does not generate `/manifest.webmanifest` and Chrome reports the app cannot be installed.
