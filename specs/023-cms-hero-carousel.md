@@ -24,7 +24,7 @@ Let an admin (the head teacher’s CMS role) upload many homepage carousel pictu
 
 ## Out of scope
 
-- Cloudflare R2. Uploads stay on local disk, same as other CMS files, until Spec 016.
+- Cloudflare R2 wiring. Production file serving for this collection is Spec 024. Until that is in place, uploads stay on local disk.
 - Downloading photographs of real children from the internet.
 - Editors or teachers managing the carousel.
 - Welsh localization.

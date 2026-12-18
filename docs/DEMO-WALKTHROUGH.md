@@ -27,9 +27,9 @@
 7. Phone should show the notification; tap it to return to the class page.
 8. Show `/calendar`, filter by Year 3, mention whole-school vs class events dated **tomorrow**.
 
-## After R2 arrives
+## Carousel pictures on the live site
 
-Wire `@payloadcms/storage-s3` with `R2_*` env names in `.env.example` / Vercel. Local `/media` and `/documents` folders are temporary until then.
+Follow [Spec 024](../specs/024-r2-upload-storage.md): private R2 bucket, the four `R2_*` names in `.env.local` and in Vercel, then `pnpm upload:r2` and a Production redeploy. Local `/hero-slides`, `/media`, and `/documents` stay the fallback until those keys are set.
 
 ## Troubleshooting deploy status
 
