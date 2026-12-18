@@ -15,8 +15,6 @@ import {
 import { getAllClasses, getAllEvents } from "@/lib/server/cms";
 import { css } from "@/styled-system/css";
 
-export const instant = false;
-
 type Props = {
   searchParams: Promise<{ class?: string }>;
 };

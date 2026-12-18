@@ -50,3 +50,9 @@ Accounts checklist and phase → spec map: [`cms-accounts-and-phases.md`](./cms-
 | --------------------------------- | --------------------------------- |
 | [023](./023-cms-hero-carousel.md) | CMS hero carousel show / hide     |
 | [024](./024-r2-upload-storage.md) | R2 for carousel, media, documents |
+
+## Admin
+
+| Spec                                 | Topic                                           |
+| ------------------------------------ | ----------------------------------------------- |
+| [025](./025-admin-login-redirect.md) | Payload `/admin` login redirect without refresh |

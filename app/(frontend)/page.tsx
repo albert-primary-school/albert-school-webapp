@@ -3,8 +3,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { css } from "@/styled-system/css";
 
-export const instant = false;
-
 export default function HomePage() {
   return (
     <>

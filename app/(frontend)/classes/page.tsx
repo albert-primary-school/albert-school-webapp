@@ -7,8 +7,6 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { getAllClasses } from "@/lib/server/cms";
 import { css } from "@/styled-system/css";
 
-export const instant = false;
-
 export default async function ClassesIndexPage() {
   const classes = await getAllClasses();
 

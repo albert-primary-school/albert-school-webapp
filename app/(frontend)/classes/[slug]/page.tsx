@@ -21,8 +21,6 @@ import {
 } from "@/lib/server/cms";
 import { css } from "@/styled-system/css";
 
-export const instant = false;
-
 type Props = { params: Promise<{ slug: string }> };
 
 export default async function ClassPage({ params }: Props) {

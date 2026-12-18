@@ -26,8 +26,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Payload 3.96 admin login hangs on client redirect when Cache Components
+  // is on (Spec 025). Public pages do not need PPR yet.
+  cacheComponents: false,
+  partialPrefetching: false,
   async headers() {
     return [
       {
