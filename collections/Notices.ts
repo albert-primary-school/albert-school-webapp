@@ -29,7 +29,7 @@ export const Notices: CollectionConfig = {
 
         try {
           const { sendNoticePush } = await import("@/lib/server/push");
-          await sendNoticePush(req.payload, doc);
+          await sendNoticePush(req.payload, doc, req);
         } catch (error) {
           req.payload.logger.error({
             msg: "Failed to send notice push",

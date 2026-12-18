@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { Notice } from "@/payload-types";
-import type { Payload } from "payload";
+import type { Payload, PayloadRequest } from "payload";
 import webpush from "web-push";
 
 import { hasVapidConfig, readValidatedEnv } from "@/lib/env-values";
@@ -37,12 +37,16 @@ function configureWebPush(): boolean {
   return true;
 }
 
-async function listSubscriptions(payload: Payload): Promise<PushSubDoc[]> {
+async function listSubscriptions(
+  payload: Payload,
+  req?: PayloadRequest,
+): Promise<PushSubDoc[]> {
   const result = await payload.find({
     collection: "push-subscriptions",
     depth: 0,
     limit: 1000,
     overrideAccess: true,
+    req,
   });
   return result.docs as PushSubDoc[];
 }
@@ -51,7 +55,8 @@ async function sendToSubscription(
   payload: Payload,
   sub: PushSubDoc,
   data: { title: string; body: string; url: string; tag: string },
-): Promise<void> {
+  req?: PayloadRequest,
+): Promise<"sent" | "gone"> {
   try {
     await webpush.sendNotification(
       {
@@ -60,6 +65,7 @@ async function sendToSubscription(
       },
       JSON.stringify(data),
     );
+    return "sent";
   } catch (error) {
     const statusCode =
       error && typeof error === "object" && "statusCode" in error
@@ -70,41 +76,90 @@ async function sendToSubscription(
         collection: "push-subscriptions",
         id: sub.id,
         overrideAccess: true,
+        req,
       });
-      return;
+      return "gone";
     }
     throw error;
   }
 }
 
-function noticeTargetSlugs(notice: Notice): string[] | "all" {
+function classIdFromRelation(item: unknown): number | null {
+  if (typeof item === "number" && Number.isFinite(item)) return item;
+  if (typeof item === "string" && /^\d+$/.test(item)) return Number(item);
+  return null;
+}
+
+/** Admin saves use depth 0, so class relations arrive as ids. */
+async function noticeTargetSlugs(
+  payload: Payload,
+  notice: Notice,
+  req?: PayloadRequest,
+): Promise<string[] | "all"> {
   if (notice.isWholeSchool) return "all";
   if (!notice.classes || !Array.isArray(notice.classes)) return [];
-  return notice.classes
-    .map((item) => {
-      if (typeof item === "string" || typeof item === "number") return null;
-      return item.slug ?? null;
-    })
-    .filter((slug): slug is string => Boolean(slug));
+
+  const slugs: string[] = [];
+  const ids: number[] = [];
+
+  for (const item of notice.classes) {
+    const id = classIdFromRelation(item);
+    if (id != null) {
+      ids.push(id);
+      continue;
+    }
+    if (item && typeof item === "object" && "slug" in item && item.slug) {
+      slugs.push(item.slug);
+    }
+  }
+
+  if (ids.length > 0) {
+    const found = await payload.find({
+      collection: "classes",
+      depth: 0,
+      limit: ids.length,
+      overrideAccess: true,
+      req,
+      where: { id: { in: ids } },
+    });
+    for (const doc of found.docs) {
+      if (doc.slug) slugs.push(doc.slug);
+    }
+  }
+
+  return [...new Set(slugs)];
 }
 
 export async function sendNoticePush(
   payload: Payload,
   notice: Notice,
+  req?: PayloadRequest,
 ): Promise<void> {
   if (!configureWebPush()) {
-    payload.logger.warn("VAPID not configured — skipping notice push");
+    payload.logger.warn({
+      msg: "VAPID not configured — skipping notice push",
+      noticeId: notice.id,
+    });
     return;
   }
   if (!notice.sendPush || notice.pushSentAt) return;
 
-  const targets = noticeTargetSlugs(notice);
-  const subs = await listSubscriptions(payload);
+  const targets = await noticeTargetSlugs(payload, notice, req);
+  const subs = await listSubscriptions(payload, req);
   const matching = subs.filter((sub) => {
     const followed = classSlugList(sub.classes);
     if (targets === "all") return followed.length > 0;
     return targets.some((slug) => followed.includes(slug));
   });
+
+  if (matching.length === 0) {
+    payload.logger.warn({
+      msg: "Notice push matched no subscriptions",
+      noticeId: notice.id,
+      targets,
+    });
+    return;
+  }
 
   const primarySlug = targets === "all" ? "classes" : (targets[0] ?? "classes");
   const url =
@@ -112,16 +167,27 @@ export async function sendNoticePush(
       ? "/classes"
       : `/classes/${primarySlug}`;
 
-  await Promise.allSettled(
-    matching.map((sub) =>
-      sendToSubscription(payload, sub, {
-        title: notice.urgent ? `Urgent: ${notice.title}` : notice.title,
-        body: notice.body.slice(0, 140),
-        url,
-        tag: `notice-${notice.id}`,
-      }),
-    ),
-  );
+  const payloadBody = {
+    title: notice.urgent ? `Urgent: ${notice.title}` : notice.title,
+    body: notice.body.slice(0, 140),
+    url,
+    tag: `notice-${notice.id}`,
+  };
+
+  let accepted = 0;
+  for (const sub of matching) {
+    const result = await sendToSubscription(payload, sub, payloadBody, req);
+    if (result === "sent") accepted += 1;
+  }
+
+  if (accepted === 0) {
+    payload.logger.warn({
+      msg: "Notice push was not accepted by any subscription",
+      noticeId: notice.id,
+      targets,
+    });
+    return;
+  }
 
   await payload.update({
     collection: "notices",
@@ -129,6 +195,7 @@ export async function sendNoticePush(
     data: { pushSentAt: new Date().toISOString() },
     overrideAccess: true,
     context: { skipPush: true },
+    req,
   });
 }
 
@@ -177,13 +244,13 @@ export async function sendEveningReminders(payload: Payload): Promise<{
     if (lines.length === 0) continue;
 
     const unique = [...new Set(lines)].slice(0, 5);
-    await sendToSubscription(payload, sub, {
+    const result = await sendToSubscription(payload, sub, {
       title: "Tomorrow at Albert Primary",
       body: unique.join(" · "),
       url: followed.length === 1 ? `/classes/${followed[0]}` : "/calendar",
       tag: `reminder-${tomorrow}`,
     });
-    sent += 1;
+    if (result === "sent") sent += 1;
   }
 
   return { sent, tomorrow };
