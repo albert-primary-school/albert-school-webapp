@@ -3,7 +3,8 @@ import "server-only";
 import type { CalendarEventLike } from "@/lib/calendar/dates";
 import { isCiBuildPlaceholderDb } from "@/lib/env-values";
 import { getPayloadClient } from "@/lib/server/payload";
-import type { Class, Event, Notice } from "@/payload-types";
+import type { HeroCarouselSlide } from "@/lib/content/placeholders";
+import type { Class, Event, HeroSlide, Notice } from "@/payload-types";
 
 function classSlugsFromRelation(
   classes: Event["classes"] | Notice["classes"],
@@ -57,6 +58,41 @@ async function withCmsFallback<T>(
     }
     throw error;
   }
+}
+
+export async function getShownHeroSlides(): Promise<HeroCarouselSlide[]> {
+  return withCmsFallback("getShownHeroSlides", [], async () => {
+    const payload = await getPayloadClient();
+    const result = await payload.find({
+      collection: "hero-slides",
+      depth: 0,
+      limit: 100,
+      sort: "sortOrder",
+      overrideAccess: true,
+      where: {
+        and: [
+          { visibility: { equals: "show" } },
+          { approvedForPublic: { equals: true } },
+        ],
+      },
+    });
+
+    return result.docs.flatMap((doc) => {
+      const slide = toHeroSlide(doc);
+      return slide ? [slide] : [];
+    });
+  });
+}
+
+function toHeroSlide(doc: HeroSlide): HeroCarouselSlide | null {
+  if (!doc.url || !doc.alt) return null;
+  return {
+    id: String(doc.id),
+    src: doc.url,
+    alt: doc.alt,
+    caption: doc.caption?.trim() || doc.alt,
+    fit: "contain",
+  };
 }
 
 export async function getAllClasses(): Promise<Class[]> {

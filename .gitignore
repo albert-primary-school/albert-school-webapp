@@ -52,4 +52,5 @@ styled-system
 # Payload local uploads (Spec 016 — until R2)
 /media
 /documents
+/hero-slides
 

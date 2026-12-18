@@ -33,6 +33,8 @@ export type HeroCarouselSlide = {
   src: string;
   alt: string;
   caption: string;
+  /** cover fills the frame; contain keeps the whole picture and shows the hero green around it. */
+  fit: "cover" | "contain";
 };
 
 /** Illustrated school-kid hero carousel scenes (no real student photos). */
@@ -42,23 +44,27 @@ export const heroCarouselSlides: readonly HeroCarouselSlide[] = [
     src: "/placeholders/carousel-classroom.svg",
     alt: "Illustrated sunny primary classroom with cheerful children learning together",
     caption: "Inquisitive, creative, independent learners",
+    fit: "cover",
   },
   {
     id: "playground",
     src: "/placeholders/carousel-playground.svg",
     alt: "Illustrated sunny school playground with cheerful children playing outdoors",
     caption: "Active, joyful outdoor play and friendship",
+    fit: "cover",
   },
   {
     id: "creative",
     src: "/placeholders/carousel-creative.svg",
     alt: "Illustrated creative arts and music room with cheerful children painting and making music",
     caption: "Expressive arts, music and creativity",
+    fit: "cover",
   },
   {
     id: "reading",
     src: "/placeholders/carousel-reading.svg",
     alt: "Illustrated cosy school reading corner with cheerful children reading storybooks together",
     caption: "A love of reading and discovery",
+    fit: "cover",
   },
 ];

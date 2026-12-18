@@ -4,12 +4,50 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { css } from "@/styled-system/css";
 import { school, strapline } from "@/lib/content/home";
-import { heroCarouselSlides, valueWords } from "@/lib/content/placeholders";
+import {
+  heroCarouselSlides,
+  valueWords,
+  type HeroCarouselSlide,
+} from "@/lib/content/placeholders";
 import { Container } from "@/components/layout/Container";
 import { SiteNav } from "@/components/layout/SiteHeader";
 
-export function Hero() {
+const slideFrame = css({
+  position: "absolute",
+  inset: 0,
+  transition: "opacity 0.9s ease-in-out",
+});
+
+// Photos sit below the frosted header so the whole picture, including the head, stays visible.
+const photoFrame = css({
+  position: "absolute",
+  left: 0,
+  right: 0,
+  bottom: 0,
+  top: { base: "300px", md: "320px" },
+  transition: "opacity 0.9s ease-in-out",
+});
+
+const coverFit = css({
+  objectFit: "cover",
+  objectPosition: "center",
+});
+
+const containFit = css({
+  objectFit: "contain",
+  objectPosition: "center",
+});
+
+export function Hero({ slides }: { slides?: readonly HeroCarouselSlide[] }) {
+  const carouselSlides =
+    slides && slides.length > 0 ? slides : heroCarouselSlides;
+  const slideKey = carouselSlides.map((slide) => slide.id).join("|");
   const [slideIndex, setSlideIndex] = useState(0);
+  const [seenSlideKey, setSeenSlideKey] = useState(slideKey);
+  if (seenSlideKey !== slideKey) {
+    setSeenSlideKey(slideKey);
+    setSlideIndex(0);
+  }
   const [valueIndex, setValueIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -20,11 +58,11 @@ export function Hero() {
     }
 
     const slideTimer = window.setInterval(() => {
-      setSlideIndex((i) => (i + 1) % heroCarouselSlides.length);
+      setSlideIndex((i) => (i + 1) % carouselSlides.length);
     }, 5200);
 
     return () => window.clearInterval(slideTimer);
-  }, [paused]);
+  }, [paused, carouselSlides.length]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,12 +79,12 @@ export function Hero() {
 
   const goPrev = () => {
     setSlideIndex(
-      (i) => (i - 1 + heroCarouselSlides.length) % heroCarouselSlides.length,
+      (i) => (i - 1 + carouselSlides.length) % carouselSlides.length,
     );
   };
 
   const goNext = () => {
-    setSlideIndex((i) => (i + 1) % heroCarouselSlides.length);
+    setSlideIndex((i) => (i + 1) % carouselSlides.length);
   };
 
   return (
@@ -69,24 +107,24 @@ export function Hero() {
       {/* Full-bleed illustrated school-kid background carousel */}
       <div
         aria-roledescription="carousel"
-        aria-label="School life illustrations"
+        aria-label={
+          carouselSlides.some((slide) => slide.fit === "contain")
+            ? "School photographs"
+            : "School life illustrations"
+        }
         className={css({
           position: "absolute",
           inset: 0,
           zIndex: 0,
         })}
       >
-        {heroCarouselSlides.map((slide, idx) => {
+        {carouselSlides.map((slide, idx) => {
           const active = idx === slideIndex;
           return (
             <div
               key={slide.id}
               aria-hidden={!active}
-              className={css({
-                position: "absolute",
-                inset: 0,
-                transition: "opacity 0.9s ease-in-out",
-              })}
+              className={slide.fit === "contain" ? photoFrame : slideFrame}
               style={{ opacity: active ? 1 : 0 }}
             >
               <Image
@@ -95,10 +133,7 @@ export function Hero() {
                 fill
                 unoptimized
                 priority={idx === 0}
-                className={css({
-                  objectFit: "cover",
-                  objectPosition: "center",
-                })}
+                className={slide.fit === "contain" ? containFit : coverFit}
               />
             </div>
           );
@@ -367,7 +402,7 @@ export function Hero() {
                   gap: "2",
                 })}
               >
-                {heroCarouselSlides.map((slide, idx) => {
+                {carouselSlides.map((slide, idx) => {
                   const active = idx === slideIndex;
                   return (
                     <button

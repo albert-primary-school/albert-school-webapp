@@ -43,3 +43,9 @@ Accounts checklist and phase → spec map: [`cms-accounts-and-phases.md`](./cms-
 | Spec                                         | Topic                                         |
 | -------------------------------------------- | --------------------------------------------- |
 | [022](./022-ci-secret-scan-and-typecheck.md) | Fix gitleaks install + Panda before typecheck |
+
+## Homepage
+
+| Spec                              | Topic                         |
+| --------------------------------- | ----------------------------- |
+| [023](./023-cms-hero-carousel.md) | CMS hero carousel show / hide |

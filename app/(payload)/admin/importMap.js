@@ -1,7 +1,10 @@
+import { HeroVisibilityCell as HeroVisibilityCell_6725179a61945a980ca415d731fdec02 } from "@/components/admin/HeroVisibilityCell";
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@/components/admin/HeroVisibilityCell#HeroVisibilityCell":
+    HeroVisibilityCell_6725179a61945a980ca415d731fdec02,
   "@payloadcms/next/rsc#CollectionCards":
     CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
 };

@@ -74,6 +74,7 @@ export interface Config {
     news: News;
     media: Media;
     documents: Document;
+    "hero-slides": HeroSlide;
     "push-subscriptions": PushSubscription;
     "payload-kv": PayloadKv;
     "payload-locked-documents": PayloadLockedDocument;
@@ -89,6 +90,7 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    "hero-slides": HeroSlidesSelect<false> | HeroSlidesSelect<true>;
     "push-subscriptions":
       PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -342,6 +344,46 @@ export interface Document {
   focalY?: number | null;
 }
 /**
+ * Homepage carousel pictures. Upload as many as you need. Hide keeps a picture in the CMS. Show puts it on the homepage after it is approved. Pictures stay whole and centered; green fills the space around them. Local disk until Cloudflare R2 is connected.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hero-slides".
+ */
+export interface HeroSlide {
+  id: number;
+  /**
+   * Accessible description of the picture.
+   */
+  alt: string;
+  /**
+   * Short label read out with the slide dots.
+   */
+  caption?: string | null;
+  /**
+   * Lower numbers appear first.
+   */
+  sortOrder?: number | null;
+  /**
+   * Tick only when the school may publish this picture. Do not upload pupil photos unless the school already has consent.
+   */
+  approvedForPublic?: boolean | null;
+  /**
+   * Hide keeps the picture in the CMS. Show puts it on the homepage. Show is saved as Hide until the picture is approved.
+   */
+  visibility: "hide" | "show";
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * Anonymous Web Push tokens. API-managed; admins may view counts for debug only.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -418,6 +460,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "documents";
         value: number | Document;
+      } | null)
+    | ({
+        relationTo: "hero-slides";
+        value: number | HeroSlide;
       } | null)
     | ({
         relationTo: "push-subscriptions";
@@ -576,6 +622,28 @@ export interface MediaSelect<T extends boolean = true> {
 export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
   category?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hero-slides_select".
+ */
+export interface HeroSlidesSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  sortOrder?: T;
+  approvedForPublic?: T;
+  visibility?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

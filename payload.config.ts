@@ -2,11 +2,13 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { config as loadEnv } from "dotenv";
 import path from "path";
 import { buildConfig } from "payload";
+import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { Classes } from "./collections/Classes";
 import { Documents } from "./collections/Documents";
 import { Events } from "./collections/Events";
+import { HeroSlides } from "./collections/HeroSlides";
 import { Media } from "./collections/Media";
 import { News } from "./collections/News";
 import { Notices } from "./collections/Notices";
@@ -41,10 +43,12 @@ export default buildConfig({
     News,
     Media,
     Documents,
+    HeroSlides,
     PushSubscriptions,
   ],
   // English only — do not enable Welsh/`cy` in this phase (Spec 015).
   secret: env.PAYLOAD_SECRET,
+  sharp,
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
