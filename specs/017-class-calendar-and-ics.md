@@ -30,14 +30,14 @@ Give parents class-scoped calendar visibility without accounts or PII: a filtera
 - [ ] Sticky class filter: “All (whole school)” + one control per class (Nursery → Year 6)
 - [ ] “All” hides weekly class-routine types (`pe` / `swimming` / `library`); a specific class shows that class’s repeating + whole-school events
 - [ ] Occurrences grouped by week; today highlighted; type badge, title, optional time, class links
-- [ ] When a class is selected, show “Add [Class] to my calendar” linking to the feed route
+- [ ] When a class is selected, show “Add [Class] to my calendar” as a subscription to the feed (same control as the class page). That label must not point at the https file response.
 
 ### `/classes/[slug]`
 
 - [ ] 404 for unknown slug
 - [ ] Shows weekly repeating days, this week at a glance, upcoming dates, and class notices
 - [ ] **No** parent names, emails, pupil names, or pupil photos
-- [ ] `CalendarSubscribe` UI: primary `webcal://` subscribe, secondary `.ics` download
+- [ ] `CalendarSubscribe` UI: primary subscribe, secondary `.ics` download (https feed). Subscribe is `webcal://` where the OS accepts it. On Android, including an installed standalone PWA, same-window `webcal:` is dropped, so the primary control is an `intent:` URL with `scheme=webcal` (a real subscription). It is not a toggle and a past click must not disable it.
 
 ### `/api/calendar/[slug]`
 
@@ -61,3 +61,4 @@ Give parents class-scoped calendar visibility without accounts or PII: a filtera
 
 - English copy only.
 - Keep route handlers thin; put ICS serialization and expansion in `lib/`.
+- Android subscribe handoff: `intent://<host>/api/calendar/<slug>#Intent;scheme=webcal;...`. Fallback if no calendar app handles `webcal` is Google Calendar’s https subscribe URL (`cid` = the same webcal feed), not a one-off file. “Download .ics” stays the https feed.

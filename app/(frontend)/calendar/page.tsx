@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { CalendarFilter } from "@/components/calendar/CalendarFilter";
+import { CalendarSubscribe } from "@/components/classes/CalendarSubscribe";
 import { Container } from "@/components/layout/Container";
 import { PageShell } from "@/components/layout/PageShell";
-import { LinkButton } from "@/components/ui/LinkButton";
 import {
   expandEvents,
   forClass,
@@ -62,13 +62,10 @@ export default async function CalendarPage({ searchParams }: Props) {
 
         {selectedClass ? (
           <div className={css({ mb: "6" })}>
-            <LinkButton
-              href={`/api/calendar/${selectedClass.slug}`}
-              variant="solid"
-              external
-            >
-              Add {selectedClass.name} to my calendar
-            </LinkButton>
+            <CalendarSubscribe
+              slug={selectedClass.slug}
+              className={selectedClass.name}
+            />
             <p
               className={css({ mt: "3", color: "muted", fontSize: "0.95rem" })}
             >
@@ -79,7 +76,7 @@ export default async function CalendarPage({ searchParams }: Props) {
               >
                 {selectedClass.name} class page
               </Link>{" "}
-              for webcal subscribe and push notifications.
+              for push notifications.
             </p>
           </div>
         ) : (
