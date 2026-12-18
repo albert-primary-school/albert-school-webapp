@@ -67,7 +67,7 @@
     "sass": "^1.109.0",
     "server-only": "^0.0.1",
     "tsx": "^4.23.16",
-    "typescript": "^5"
+    "typescript": "^6"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,cjs}": [
